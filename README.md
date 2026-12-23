@@ -1,2 +1,12 @@
-# asagaya-residence-prototype
-asagaya-residence-prototype
+# 阿佐ヶ谷住宅 — Phase 6.0 (RWD review)
+写真集から生成した春の風景の散策プロトタイプ。Phase 5.5 の給水塔とベンチを共通化したレビュー版です。
+
+## Open
+GitHub Pages 等の静的ホスティングでこのディレクトリを配信してください。ローカルでも index.html と assets/ を同じディレクトリに置いて開けます。
+
+- PC: W/S または上下矢印で前後、A/D または左右矢印で旋回。E または座るボタンで着席。
+- スマホ: 画面操作ボタンとタッチドラッグ。近づくと座るボタンが表示されます。
+- PC は高画質 PNG と 128kbps 音源、モバイルは WebP と 64kbps 音源。音源は再生操作後にロードされます。
+- 建物・遊具・給水塔・桜・ベンチの位置は Phase 5.5 と同一。実測復元ではなく写真と記憶に基づく創作空間。
+- Music: Sunlight — Chihei Hatakeyama (権利者の許可に基づき使用)
+
