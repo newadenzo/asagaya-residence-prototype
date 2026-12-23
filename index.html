@@ -2,13 +2,13 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><title>阿佐ヶ谷住宅。春・歩行試作</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#e5ded1;color:#fff;font-family:system-ui,-apple-system,sans-serif;touch-action:none}#scene{display:block;width:100%;height:100%;touch-action:none;outline:none}#screen{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 48%,rgba(96,68,91,.07) 100%);}#top{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;text-shadow:0 1px 8px #302b25a0}#title{font-size:15px;font-weight:600;letter-spacing:.08em}#title span{display:block;font-size:10px;font-weight:400;opacity:.8;letter-spacing:.12em}#actions{display:flex;gap:6px;pointer-events:auto;}button{font:inherit;color:#fff;background:#283a32a8;border:1px solid #ffffff42;border-radius:8px;padding:9px 12px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}button:active{background:#e5e8d6b5;color:#1f382a}#hint{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:7px 14px;background:#293a308a;border-radius:30px;color:#fff;font-size:12px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 4px #222}#mobileHint{display:none}#pad{display:none;position:fixed;left:max(13px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));grid-template:repeat(2,49px)/repeat(3,49px);gap:5px;touch-action:none}#pad button{font-size:20px;padding:0;touch-action:none;user-select:none; -webkit-user-select:none}#pad .up{grid-column:2}#pad .left{grid-column:1;grid-row:2}#pad .down{grid-column:2;grid-row:2}#pad .right{grid-column:3;grid-row:2}#map{position:fixed;right:max(14px,env(safe-area-inset-right));top:66px;background:#29382de0;border:1px solid #ffffff55;border-radius:10px;display:none;width:154px;height:154px;pointer-events:none}#map.show{display:block}#error{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:28px;background:#eee5da;color:#3b463b;line-height:1.7}#error.show{display:flex}#help{display:none;position:fixed;inset:0;background:#18282080;align-items:center;justify-content:center;z-index:5;padding:18px}#help.show{display:flex}#help article{background:#f6f0e4;color:#28352e;border-radius:15px;padding:23px;width:min(420px,100%);line-height:1.7;box-shadow:0 8px 40px #0003}#help h2{margin:0 0 12px;font-size:21px}#help button{background:#415c46;margin-top:8px;width:100%}#help p{margin:5px 0;font-size:14px}@media(pointer:coarse),(max-width:650px){#pad{display:grid}#hint{left:auto;right:12px;bottom:max(12px,env(safe-area-inset-bottom));transform:none;font-size:11px;white-space:normal;max-width:134px;border-radius:8px}#desktopHint{display:none}#mobileHint{display:inline}#map{width:128px;height:128px}#title{font-size:13px}button{padding:8px 10px;font-size:12px}}
-#gradeBtn{white-space:nowrap;min-width:80px}#gradeBtn[aria-pressed="true"]{background:#756275bd}#screen.fallback{background:radial-gradient(ellipse at 45% 4%,rgba(255,244,226,.26),transparent 62%),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(100,68,108,.13) 100%)}@media(max-width:380px){#top{left:9px;right:9px;gap:5px}#actions{gap:3px}#actions button{padding:8px 6px}#gradeBtn{min-width:0}#title span{letter-spacing:0;font-size:9px}}#soundBtn{position:fixed;right:max(15px,env(safe-area-inset-right));bottom:56px;pointer-events:auto;white-space:nowrap}#soundBtn[aria-pressed="true"]{background:#526653cf}#soundCredit{font-size:12px;color:#586256}#audioOptions{display:flex;flex-direction:column;gap:7px;margin:10px 0}#audioOptions label{display:flex;align-items:center;gap:9px;font-size:13px}#audioOptions input[type=range]{width:145px;accent-color:#647a63;touch-action:auto}#audioOptions input[type=checkbox]{accent-color:#647a63}#help article{max-height:90vh;overflow-y:auto;touch-action:pan-y}@media(pointer:coarse),(max-width:650px){#soundBtn{bottom:max(75px,calc(env(safe-area-inset-bottom) + 70px));right:12px}} #loading{position:fixed;inset:0;background:#eee6dc;color:#50483e;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9;font-size:15px;line-height:1.8;pointer-events:none}#loading.hidden{display:none}#loading small{display:block;color:#766d61;max-width:300px;margin:6px auto;font-size:12px}#error{z-index:10}html,body{height:100%;height:100dvh}#scene{height:100%;height:100dvh;image-rendering:auto}#soundBtn{bottom:max(90px,calc(env(safe-area-inset-bottom) + 76px))} @media(max-width:450px){#pad{display:grid}#actions{gap:3px}#actions button{padding:8px 6px;font-size:11px}#title span{font-size:9px;letter-spacing:0}#top{gap:4px;left:9px;right:9px}#gradeBtn{min-width:0}#pad{grid-template:repeat(2,54px)/repeat(3,54px)}#hint{max-width:125px}} #seatBtn{position:fixed;left:50%;bottom:max(64px,calc(env(safe-area-inset-bottom) + 55px));transform:translateX(-50%);font-size:15px;padding:11px 22px;background:#3f5144dd;white-space:nowrap;z-index:2}#seatBtn[hidden]{display:none}#seatBtn[aria-pressed="true"]{background:#72604ddd}@media(pointer:coarse),(max-width:650px){#seatBtn{bottom:max(139px,calc(env(safe-area-inset-bottom) + 125px))}} #top{flex-wrap:wrap;row-gap:6px}#actions{margin-left:auto}#help article{max-height:calc(100dvh - 36px)}@media(max-width:360px){#title{width:100%}#actions{margin-left:0}#map{top:94px}}@media(max-height:430px) and (pointer:coarse){#pad{grid-template:repeat(2,43px)/repeat(3,43px);bottom:max(9px,env(safe-area-inset-bottom))}#seatBtn{bottom:max(16px,env(safe-area-inset-bottom))}#soundBtn{bottom:max(78px,calc(env(safe-area-inset-bottom) + 70px))}#hint{right:max(12px,env(safe-area-inset-right));max-width:150px}#map{width:108px;height:108px;top:55px}} </style></head><body>
-<div id="loading"><div>阿佐ヶ谷住宅を読み込み中…<small>この表示が消えない場合は、プレビューではなくJavaScriptとWebGLが有効なブラウザで開いてください。</small></div></div><canvas id="scene" aria-label="阿佐ヶ谷住宅の3D散策空間" tabindex="0"></canvas><div id="screen"></div>
-<div id="top"><div id="title">阿佐ヶ谷住宅。<span>春 / Phase 6.6</span></div><div id="actions"><button id="gradeBtn" aria-pressed="true" title="漂う霧と従来の色調を比較">演出：霧</button><button id="mapBtn" aria-pressed="false">地図</button><button id="resetBtn">戻る</button><button id="helpBtn" aria-label="操作方法">?</button></div></div>
+#gradeBtn{white-space:nowrap;min-width:80px}#gradeBtn[aria-pressed="true"]{background:#756275bd}#screen.fallback{background:radial-gradient(ellipse at 45% 4%,rgba(255,244,226,.26),transparent 62%),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(100,68,108,.13) 100%)}@media(max-width:380px){#top{left:9px;right:9px;gap:5px}#actions{gap:3px}#actions button{padding:8px 6px}#gradeBtn{min-width:0}#title span{letter-spacing:0;font-size:9px}}#soundBtn{position:fixed;right:max(15px,env(safe-area-inset-right));bottom:56px;pointer-events:auto;white-space:nowrap}#soundBtn[aria-pressed="true"]{background:#526653cf}#soundCredit{font-size:12px;color:#586256}#audioOptions{display:flex;flex-direction:column;gap:7px;margin:10px 0}#audioOptions label{display:flex;align-items:center;gap:9px;font-size:13px}#audioOptions input[type=range]{width:145px;accent-color:#647a63;touch-action:auto}#audioOptions input[type=checkbox]{accent-color:#647a63}#help article{max-height:90vh;overflow-y:auto;touch-action:pan-y}@media(pointer:coarse),(max-width:650px){#soundBtn{bottom:max(75px,calc(env(safe-area-inset-bottom) + 70px));right:12px}} #loading{position:fixed;inset:0;background:#eee6dc;color:#50483e;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9;font-size:15px;line-height:1.8;pointer-events:none}#loading.hidden{display:none}#loading small{display:block;color:#766d61;max-width:300px;margin:6px auto;font-size:12px}#error{z-index:10}html,body{height:100%;height:100dvh}#scene{height:100%;height:100dvh;image-rendering:auto}#soundBtn{bottom:max(90px,calc(env(safe-area-inset-bottom) + 76px))} @media(max-width:450px){#pad{display:grid}#actions{gap:3px}#actions button{padding:8px 6px;font-size:11px}#title span{font-size:9px;letter-spacing:0}#top{gap:4px;left:9px;right:9px}#gradeBtn{min-width:0}#pad{grid-template:repeat(2,54px)/repeat(3,54px)}#hint{max-width:125px}} #seatBtn{position:fixed;left:50%;bottom:max(64px,calc(env(safe-area-inset-bottom) + 55px));transform:translateX(-50%);font-size:15px;padding:11px 22px;background:#3f5144dd;white-space:nowrap;z-index:2}#seatBtn[hidden]{display:none}#seatBtn[aria-pressed="true"]{background:#72604ddd}@media(pointer:coarse),(max-width:650px){#seatBtn{bottom:max(139px,calc(env(safe-area-inset-bottom) + 125px))}} #top{flex-wrap:wrap;row-gap:6px}#actions{margin-left:auto}#help article{max-height:calc(100dvh - 36px)}@media(max-width:360px){#title{width:100%}#actions{margin-left:0}#map{top:94px}}@media(max-height:430px) and (pointer:coarse){#pad{grid-template:repeat(2,43px)/repeat(3,43px);bottom:max(9px,env(safe-area-inset-bottom))}#seatBtn{bottom:max(16px,env(safe-area-inset-bottom))}#soundBtn{bottom:max(78px,calc(env(safe-area-inset-bottom) + 70px))}#hint{right:max(12px,env(safe-area-inset-right));max-width:150px}#map{width:108px;height:108px;top:55px}} #seasonFade{position:fixed;inset:0;background:#edf1f3;opacity:0;pointer-events:none;z-index:8}#seasonBtn{background:#667a87dd;white-space:nowrap}#seasonBtn:disabled{opacity:.75}@media(max-width:450px){#actions{gap:3px}#actions button{padding:8px 5px}#title{font-size:13px}}@media(max-width:400px){#title{width:100%}#actions{margin-left:0}#map{top:94px}}</style></head><body>
+<div id="loading"><div>阿佐ヶ谷住宅を読み込み中…<small>この表示が消えない場合は、プレビューではなくJavaScriptとWebGLが有効なブラウザで開いてください。</small></div></div><canvas id="scene" aria-label="阿佐ヶ谷住宅の3D散策空間" tabindex="0"></canvas><div id="screen"></div><div id="seasonFade" aria-hidden="true"></div>
+<div id="top"><div id="title">阿佐ヶ谷住宅。<span id="seasonTitle">冬 / Phase 7.1</span></div><div id="actions"><button id="seasonBtn" aria-label="季節切替：冬（押すと春）">冬 ⇄</button><button id="gradeBtn" aria-pressed="true" title="漂う霧と従来の色調を比較">演出：霧</button><button id="mapBtn" aria-pressed="false">地図</button><button id="resetBtn">戻る</button><button id="helpBtn" aria-label="操作方法">?</button></div></div>
 <canvas id="map" width="308" height="308" aria-label="位置を示す簡易地図"></canvas>
 <div id="pad" aria-label="移動操作"><button class="up" data-key="KeyW" aria-label="前進">↑</button><button class="left" data-key="KeyA" aria-label="左旋回">↶</button><button class="down" data-key="KeyS" aria-label="後退">↓</button><button class="right" data-key="KeyD" aria-label="右旋回">↷</button></div>
 <div id="hint"><span id="desktopHint">↑↓ / W S：前後　←→ / A D：旋回　ドラッグ：見回す</span><span id="mobileHint">上下：前後　左右：旋回<br>指で景色を掴んで見回す</span></div>
-<button id="seatBtn" hidden aria-pressed="false">座る</button><button id="soundBtn" aria-pressed="false" aria-label="音を再生">音：OFF</button><div id="help"><article><h2>春の庭を歩く</h2><p>PC：上下キー／W・Sで前後に移動、左右キー／A・Dで旋回。画面ドラッグでも見回せます。</p><p>スマートフォン：上下ボタンで前後移動、左右ボタンで旋回。指で景色を掴むようにドラッグして見回せます。左右のみ従来のドラッグ方向を反転しています。</p><p>端末に合わせて描画解像度・花びら・霧・音質を自動調整します。</p><p>「地図」で現在位置・ベンチ・給水塔の方向を表示。ベンチの近くで「座る」（PCは E）を押すと座れます。「立つ」で散策に戻ります。「戻る」で入口へ。</p><p>「演出：霧」を押すと、同じ位置のまま霧のない色調（4.4）に切り替わります。桜の花びらと風、環境音を追加しました。</p><p id="soundCredit">Music: Sunlight — Chihei Hatakeyama</p><div id="audioOptions"><label>音楽の音量 <input id="musicLevel" type="range" min="0" max="100" value="72" aria-label="音楽の音量"></label><label><input id="ambientEnabled" type="checkbox" checked>風・鳥・足音</label></div><p><button id="bobBtn" aria-pressed="true">歩行の揺れ：ON</button></p><button id="closeHelp">歩く</button></article></div><div id="error">このブラウザでは3D描画を起動できません。<br>SafariまたはChromeでHTMLを開き直してください。</div>
+<button id="seatBtn" hidden aria-pressed="false">座る</button><button id="soundBtn" aria-pressed="false" aria-label="音を再生">音：OFF</button><div id="help"><article><h2>四季の庭を歩く</h2><p>「冬 ⇄」「春 ⇄」で季節を切替。歩いている場所、視線、ベンチに座った状態を保ったまま、約3秒で景色が変わります。</p><p>PC：上下キー／W・Sで前後に移動、左右キー／A・Dで旋回。画面ドラッグでも見回せます。</p><p>スマートフォン：上下ボタンで前後移動、左右ボタンで旋回。指で景色を掴むようにドラッグして見回せます。左右のみ従来のドラッグ方向を反転しています。</p><p>端末に合わせて描画解像度・花びら・霧・音質を自動調整します。</p><p>「地図」で現在位置・ベンチ・給水塔の方向を表示。ベンチの近くで「座る」（PCは E）を押すと座れます。「立つ」で散策に戻ります。「戻る」で入口へ。</p><p>「演出：霧」を押すと、同じ位置のまま霧のない色調（4.4）に切り替わります。桜の花びらと風、環境音を追加しました。</p><p id="soundCredit">Music: Sunlight — Chihei Hatakeyama</p><div id="audioOptions"><label>音楽の音量 <input id="musicLevel" type="range" min="0" max="100" value="72" aria-label="音楽の音量"></label><label><input id="ambientEnabled" type="checkbox" checked>風・鳥・足音</label></div><p><button id="bobBtn" aria-pressed="true">歩行の揺れ：ON</button></p><button id="closeHelp">歩く</button></article></div><div id="error">このブラウザでは3D描画を起動できません。<br>SafariまたはChromeでHTMLを開き直してください。</div>
 
 <script>
 'use strict';
@@ -23,7 +23,7 @@ const quality=mobileProfile?{max:720,dpr:1.15,frame:27,mistSteps:4,glowSteps:6,m
 const cvs=document.getElementById('scene'),gl=cvs.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:false,powerPreference:"low-power"});
 if(!gl){showMobileError('この環境ではWebGLが利用できません。ブラウザのプレビューではなくSafariまたはChromeで開き直してください。');throw Error('WebGL unavailable')}
 cvs.addEventListener('webglcontextlost',e=>{e.preventDefault();showMobileError('3D描画が中断されました。ページを再読み込みしてください。')});
-const vs=`attribute vec3 p,n,c,t; uniform vec3 eye,rt,up,fw; uniform float aspect,scale,lifeTime; varying mediump vec3 vc; varying mediump float dist,mat,lit; varying mediump vec2 uv; varying mediump vec3 world;
+const vs=`attribute vec3 p,n,c,t; uniform vec3 eye,rt,up,fw; uniform float aspect,scale,lifeTime; varying mediump vec3 vc; varying mediump float dist,mat,lit,snowUp; varying mediump vec2 uv; varying mediump vec3 world;
 void main(){vec3 pLive=p;
  if((t.z>12.5&&t.z<17.5)||t.z>18.5){
   float leafHeight=clamp((p.y+.3)/5.,.08,1.);
@@ -31,13 +31,13 @@ void main(){vec3 pLive=p;
   pLive.x+=leafHeight*gust*(.047*sin(lifeTime*1.02+p.x*.83+p.z*.29)+.018*sin(lifeTime*2.2+p.y*1.7));
   pLive.z+=leafHeight*gust*.032*sin(lifeTime*.76+p.z*.80+p.y);
  }
- vec3 d=pLive-eye;float z=dot(d,fw);float x=dot(d,rt);float y=dot(d,up);gl_Position=vec4(x*scale/aspect,y*scale,1.002002*z-.2002002,z);float s=max(0.,dot(normalize(n),normalize(vec3(-.56,.82,.33))));vc=c*(.70+.34*s);lit=.83+.22*s;dist=length(d);uv=t.xy;mat=t.z;world=pLive;}`;
+ vec3 d=pLive-eye;float z=dot(d,fw);float x=dot(d,rt);float y=dot(d,up);gl_Position=vec4(x*scale/aspect,y*scale,1.002002*z-.2002002,z);float s=max(0.,dot(normalize(n),normalize(vec3(-.56,.82,.33))));vc=c*(.70+.34*s);lit=.83+.22*s;dist=length(d);uv=t.xy;mat=t.z;world=pLive;snowUp=normalize(n).y;}`;
 const fs=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D atlas,shadowTex;uniform float texReady,shadowReady,dream,mistTime;uniform vec3 mistEye;varying mediump vec3 vc;varying mediump float dist,mat,lit;varying mediump vec2 uv;varying mediump vec3 world;
+uniform sampler2D atlas,shadowTex;uniform float texReady,shadowReady,dream,mistTime,winter;uniform vec3 mistEye;varying mediump vec3 vc;varying mediump float dist,mat,lit,snowUp;varying mediump vec2 uv;varying mediump vec3 world;
 vec2 mirrorUV(vec2 v){return 1.-abs(mod(v,2.)-1.);}
 vec4 patch(float k,vec2 v){vec2 cell=vec2(mod(k,4.),floor(k/4.));return texture2D(atlas,(cell*256.+2.+v*252.)/vec2(1024.,2048.));}
 float wave(vec2 p){return .5+.25*sin(p.x*1.83+p.y*.91)+.25*sin(p.y*1.54-p.x*.62);}
@@ -62,7 +62,7 @@ float movingMist(vec3 p,float d){
  }
  return 1.-exp(-len*total/${quality.mistSteps}.);
 }
-void main(){vec3 color=vc;float alpha=1.;if(mat>0.5){bool decal=mat>6.5&&mat<8.5;if(texReady>0.5){if(mat>12.5&&mat<17.5){vec4 leafSample=patch(floor(mat+.5)-1.,clamp(uv,0.,1.));if(leafSample.a<.35)discard;color=leafSample.rgb*(mat<15.5?(.94+.09*lit):(.67+.18*lit));}
+void main(){if(winter>.5&&((mat>12.5&&mat<15.5)||mat>19.5))discard;vec3 color=vc;float alpha=1.;if(mat>0.5){bool decal=mat>6.5&&mat<8.5;if(texReady>0.5){if(mat>12.5&&mat<17.5){vec4 leafSample=patch(floor(mat+.5)-1.,clamp(uv,0.,1.));if(leafSample.a<.35)discard;color=leafSample.rgb*(mat<15.5?(.94+.09*lit):(.67+.18*lit));}
  else if(mat>19.5){vec4 leafSample=patch(floor(mat+.5)-1.,clamp(uv,0.,1.));if(leafSample.a<.34)discard;color=leafSample.rgb*(.96+.07*lit);}
  else if(mat>18.5){vec4 leafSample=patch(18.,clamp(uv,0.,1.));if(leafSample.a<.33)discard;color=leafSample.rgb;}
  else if(mat>17.5){color=patch(17.,mirrorUV(uv)).rgb*lit;}
@@ -100,7 +100,31 @@ void main(){vec3 color=vc;float alpha=1.;if(mat>0.5){bool decal=mat>6.5&&mat<8.5
   float inY=step(.52,p.y)*step(p.y,8.65),inX=step(18.65,p.x)*step(p.x,30.32);
   color*=1.-.14*(1.-smoothstep(.035,.25,dd))*max(inX,inY);
  }
- float shade=1.;
+ if(winter>.5){
+ float grain=wave(world.xz*4.7+world.y*.31);
+ float drift=wave(world.xz*.51+vec2(world.y*.19));
+ float speck=wave(world.xz*16.3);
+ vec3 snow=mix(vec3(.73,.79,.83),vec3(.96,.97,.97),.40+.42*drift+.12*grain);
+ if(mat>8.5&&mat<12.5){
+  float path=step(10.5,mat);
+  float worn=path*smoothstep(.62,.95,drift)*.32;
+  float fringe=(1.-path)*smoothstep(.83,.99,grain*.55+drift*.45)*.17;
+  vec3 base=mix(vec3(.62,.65,.65),color,.26);
+  color=mix(snow-vec3(.055,.048,.044)*path,base,worn+fringe+.035*speck);
+ }else if(mat>15.5&&mat<17.5){
+  float cap=smoothstep(.34,.68,uv.y*.46+drift*.37+grain*.17);
+  float lum0=dot(color,vec3(.299,.587,.114));
+  color=mix(mix(color*.76,vec3(lum0*.85),.25),snow,cap*.94);
+ }else if(mat>18.5&&mat<19.5){color=mix(color,snow,.16);}
+ else if(mat<6.5||mat>17.5){
+  float upward=smoothstep(.28,.76,snowUp);
+  float roof=step(1.5,mat)*(1.-step(2.5,mat));
+  float cap=upward*smoothstep(.25,.55,drift*.68+grain*.32);
+  if(world.y>.06)color=mix(color,snow,mix(cap*.87,upward*.99,roof));
+  color=mix(color,color*vec3(.91,.96,1.02),.38);
+ }
+}
+float shade=1.;
 if(shadowReady>.5&&world.y<.23){vec2 q=(world.xz+4.)/40.;shade=texture2D(shadowTex,clamp(q,0.,1.)).r;
  float gardenShadeWeight=smoothstep(17.8,21.0,world.x)*(1.-smoothstep(9.0,11.0,world.z));
  float movedShade=texture2D(shadowTex,clamp((gardenPoint+4.)/40.,0.,1.)).r;
@@ -112,14 +136,18 @@ if(shadowReady>.5&&world.y<.23){vec2 q=(world.xz+4.)/40.;shade=texture2D(shadowT
  shade=min(shade,1.-.30*(1.-smoothstep(.28,1.,length((world.xz-vec2(25.936,-4.150))/vec2(1.767,1.457)))));
  shade=min(shade,1.-.30*(1.-smoothstep(.28,1.,length((world.xz-vec2(30.514,-3.850))/vec2(1.607,1.325)))));
 
- color*=mix(mix(vec3(.65,.60,.75),vec3(.49,.43,.67),dream),mix(vec3(1.025,1.015,.99),vec3(1.08,1.045,1.015),dream),shade);}
+ if(winter>.5)color*=mix(vec3(.80,.85,.94),vec3(1.015,1.020,1.025),shade);else color*=mix(mix(vec3(.65,.60,.75),vec3(.49,.43,.67),dream),mix(vec3(1.025,1.015,.99),vec3(1.08,1.045,1.015),dream),shade);}
 else if(mat<12.5||mat>17.5){float face=max(0.,1.-lit);color*=mix(vec3(1.),mix(vec3(.92,.83,1.02),vec3(.70,.61,.91),dream),clamp(face*2.6,0.,1.));}
 float lum=dot(color,vec3(.299,.587,.114));color=mix(vec3(lum),color,mix(.90,.82,dream));
 color=pow(max(color,vec3(0.)),vec3(mix(.94,.94,dream))) * mix(vec3(1.035,1.012,.995),vec3(1.045,1.016,1.005),dream);
 color+=mix(vec3(.052,.035,.061),vec3(.068,.040,.090),dream)*(1.-smoothstep(.16,.65,lum));
 color=mix(color,vec3(1.0,.975,.94),mix(.055,.085,dream)*smoothstep(.45,.90,lum));
 float fog=.38*smoothstep(12.,46.,dist)+.055*smoothstep(4.,18.,dist);if(dream>.5)fog=movingMist(world,dist);if(world.x>36.&&world.z< -4.)fog=min(fog,.41);
-gl_FragColor=vec4(mix(clamp(color,0.,1.),mix(vec3(.965,.941,.925),vec3(.949,.934,.955),dream),fog),alpha);}`;
+if(winter>.5){
+ float l=dot(color,vec3(.299,.587,.114));color=mix(vec3(l),color,.77)*vec3(.956,.985,1.024);
+ fog=max(fog*.72,.24*smoothstep(5.,42.,dist));
+ gl_FragColor=vec4(mix(clamp(color,0.,1.),vec3(.88,.913,.94),fog),alpha);
+ }else gl_FragColor=vec4(mix(clamp(color,0.,1.),mix(vec3(.965,.941,.925),vec3(.949,.934,.955),dream),fog),alpha);}`;
 function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
 const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
 const data=[],texData=[];let buildingMode=false,groundMode=0;let seed=4837;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
@@ -231,9 +259,10 @@ function leafCluster(x,y,z,rx,ry,rz,type){
 }
 const pink=['#ead0d0','#f1ded9','#dcb9c7','#f3e4d9','#e6c8ce'],greens=['#789565','#8aa46c','#698f61','#9bb27b'];
 function shrub(x,z,r){ell(x,r*.55,z,r,r*.67,r*.83,greens[Math.floor(rand()*greens.length)],9,5)}
-function cherry(t){let x=t.x,z=t.z,r=t.canopy_d/2,height=r*.83+2.5,th=t.trunk_d||.45;obstacles.push({x:x-th/2,z:z-th/2,w:th,d:th});rod([x,0,z],[x-.12,height*.34,z+.1],th/2,'#6b5145',th*.39);rod([x-.12,height*.34,z+.1],[x+.18,height*.68,z-.15],th*.39,'#6b5145',th*.19);for(let j=0;j<7;j++){let a=j/7*Math.PI*2+rand()*.4,dx=Math.cos(a)*r*.7,dz=Math.sin(a)*r*.7;let tipY=height*.88+rand()*.6;let base=[x-.07,height*.37,z+.07],joint=[x+dx*.48,height*.64,z+dz*.48];rod(base,joint,th*.25,'#74594e',th*.17);rod(joint,[x+dx,tipY,z+dz],th*.17,'#74594e',.045);rod([x+dx*.7,height*.71,z+dz*.7],[x+dx*1.15,height*.83,z+dz*1.07],.07,'#6c5149',.025)}
+const winterTwigs=[];let twigRng=90321;function twigRand(){twigRng=(twigRng*1664525+1013904223)>>>0;return twigRng/4294967296}
+function cherry(t){let x=t.x,z=t.z,r=t.canopy_d/2,height=r*.83+2.5,th=t.trunk_d||.45;obstacles.push({x:x-th/2,z:z-th/2,w:th,d:th});rod([x,0,z],[x-.12,height*.34,z+.1],th/2,'#6b5145',th*.39);rod([x-.12,height*.34,z+.1],[x+.18,height*.68,z-.15],th*.39,'#6b5145',th*.19);for(let j=0;j<7;j++){let a=j/7*Math.PI*2+rand()*.4,dx=Math.cos(a)*r*.7,dz=Math.sin(a)*r*.7;let tipY=height*.88+rand()*.6;let base=[x-.07,height*.37,z+.07],joint=[x+dx*.48,height*.64,z+dz*.48];rod(base,joint,th*.25,'#74594e',th*.17);rod(joint,[x+dx,tipY,z+dz],th*.17,'#74594e',.045);winterTwigs.push({tree:t,tip:[x+dx,tipY,z+dz],joint,dx,dz});rod([x+dx*.7,height*.71,z+dz*.7],[x+dx*1.15,height*.83,z+dz*1.07],.07,'#6c5149',.025)}
 for(let i=0;i<30;i++){let a=rand()*Math.PI*2,rr=Math.sqrt(rand())*r*.84,yy=height*.78+rand()*r*.55;let s=r*(.22+rand()*.16);rand();leafCluster(x+Math.cos(a)*rr,yy,z+Math.sin(a)*rr,s,s*.65,s*.9,'cherry')}}
-for(const t of LAYOUT.trees){let begin=data.length;cherry(t);let top=0;for(let i=begin+1;i<data.length;i+=9)top=Math.max(top,data[i]);let f=t.height/top;for(let i=begin;i<data.length;i+=9){data[i+1]*=f;let n=norm([data[i+3],data[i+4]/f,data[i+5]]);data[i+3]=n[0];data[i+4]=n[1];data[i+5]=n[2]}}
+for(const t of LAYOUT.trees){let begin=data.length;cherry(t);let top=0;for(let i=begin+1;i<data.length;i+=9)top=Math.max(top,data[i]);let f=t.height/top;for(const twig of winterTwigs)if(twig.tree===t){twig.tip[1]*=f;twig.joint[1]*=f;}for(let i=begin;i<data.length;i+=9){data[i+1]*=f;let n=norm([data[i+3],data[i+4]/f,data[i+5]]);data[i+3]=n[0];data[i+4]=n[1];data[i+5]=n[2]}}
 // Plantings follow private gardens and the boundary, not the shared common.
 const planting=[],leaf=['#485c3c','#546d43','#60794a','#3f583b','#6c8250','#4e6841'];
 function pathDistance(x,z){let best=Infinity;for(let i=0;i<LAYOUT.route.length-1;i++){let a=LAYOUT.route[i],b=LAYOUT.route[i+1],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));best=Math.min(best,Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t))}return best}
@@ -486,6 +515,19 @@ for(let i=0;i<3;i++){
 }
 const benchCorners=[benchPoint(-.94,0,-.20),benchPoint(.94,0,-.20),benchPoint(-.94,0,.20),benchPoint(.94,0,.20)];
 const bx=benchCorners.map(p=>p[0]),bz=benchCorners.map(p=>p[2]);obstacle(Math.min(...bx),Math.min(...bz),Math.max(...bx)-Math.min(...bx),Math.max(...bz)-Math.min(...bz));
+// Additional dormant-tree twigs; omitted entirely from the spring draw call.
+const springVertexCount=data.length/9;
+for(const twig of winterTwigs){
+ const {tip,joint,dx,dz}=twig;
+ let a0=Math.atan2(dz,dx);
+ for(let j=0;j<6;j++){
+  const k=.32+j*.13,b=joint.map((q,i)=>q+(tip[i]-q)*k),a=a0+(j%2?1:-1)*(.40+twigRand()*.71);
+  const len=.37+twigRand()*.64,e=[b[0]+Math.cos(a)*len,b[1]+.35+twigRand()*.60,b[2]+Math.sin(a)*len];
+  rod(b,e,.036,'#74594e',.014,5);
+  for(let i=0;i<3;i++){let t=.40+i*.23,c=b.map((v,k)=>v+(e[k]-v)*t),ang=a+(i%2?1:-1)*(.39+twigRand()*.6),l=.22+twigRand()*.28;
+   rod(c,[c[0]+Math.cos(ang)*l,c[1]+.18+twigRand()*.30,c[2]+Math.sin(ang)*l],.015,'#6c5149',.005,4);}
+ }
+}
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);const stride=9*4;for(const [i,name] of ['p','n','c'].entries()){let a=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,stride,i*12)}
 const texBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,texBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(texData),gl.STATIC_DRAW);const ta=gl.getAttribLocation(prog,'t');gl.enableVertexAttribArray(ta);gl.vertexAttribPointer(ta,3,gl.FLOAT,false,12,0);
 const atlasTex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlasTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);let texReady=0;
@@ -494,10 +536,10 @@ const bakedShadow=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTextur
 for(const [key,value] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,key,value);
 let shadowReady=0;const shadowImage=new Image();shadowImage.onload=()=>{gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,bakedShadow);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,shadowImage);shadowReady=1;gl.activeTexture(gl.TEXTURE0)};shadowImage.src="assets/shadow.png";gl.activeTexture(gl.TEXTURE0);
 gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-const U={};for(const n of ['eye','rt','up','fw','aspect','scale','texReady','atlas','shadowTex','shadowReady','dream','mistTime','mistEye','lifeTime'])U[n]=gl.getUniformLocation(prog,n);
+const U={};for(const n of ['eye','rt','up','fw','aspect','scale','texReady','atlas','shadowTex','shadowReady','dream','mistTime','mistEye','lifeTime','winter'])U[n]=gl.getUniformLocation(prog,n);
 gl.enable(gl.DEPTH_TEST);gl.clearColor(.965,.953,.928,1);
 const postVS=`attribute vec2 q;varying mediump vec2 st;void main(){st=q*.5+.5;gl_Position=vec4(q,0.,1.);}`;
-const postFS=`precision mediump float;uniform sampler2D picture;uniform vec2 pixel;uniform float dream;varying mediump vec2 st;
+const postFS=`precision mediump float;uniform sampler2D picture;uniform vec2 pixel;uniform float dream,winter;varying mediump vec2 st;
 vec3 bloom(vec2 d){vec3 c=texture2D(picture,st+pixel*d).rgb;return c*smoothstep(mix(.55,.42,dream),mix(.91,.82,dream),dot(c,vec3(.299,.587,.114)));}
 void main(){vec3 c=texture2D(picture,st).rgb;vec3 glow=(bloom(vec2(-8.,0.))+bloom(vec2(8.,0.))+bloom(vec2(0.,-8.))+bloom(vec2(0.,8.))+bloom(vec2(-5.,-5.))+bloom(vec2(5.,5.))+bloom(vec2(-5.,5.))+bloom(vec2(5.,-5.)))*.125;
 vec3 soft=(texture2D(picture,st+pixel*vec2(1.5,0.)).rgb+texture2D(picture,st-pixel*vec2(1.5,0.)).rgb+texture2D(picture,st+pixel*vec2(0.,1.5)).rgb+texture2D(picture,st-pixel*vec2(0.,1.5)).rgb)*.25;
@@ -510,10 +552,17 @@ c=mix(c,soft,.09);
 c=1.-(1.-c)*(1.-halo*vec3(.28,.235,.26));
 c+=halo*vec3(.025,.018,.022);
 float veil=pow(clamp(1.-length((st-vec2(.50,.85))*vec2(.90,1.15)),0.,1.),3.);
-c=mix(c,vec3(1.,.966,.94),.035*veil);
+c=mix(c,mix(vec3(1.,.966,.94),vec3(.91,.95,1.),winter),.035*veil);
 }else{c=mix(c,soft,.055);c=1.-(1.-c)*(1.-glow*vec3(.19,.16,.18));}
 float edge=smoothstep(.42,.72,length((st-.5)*vec2(1.,.90)));c=mix(c,c*vec3(.93,.91,.96),edge*.42);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
-let gradeStrength=1,mistClock=0;const reduceMistMotion=!!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+let gradeStrength=1,mistClock=0,winter=1,seasonTransition=null;
+const seasonFade=document.getElementById('seasonFade'),seasonBtn=document.getElementById('seasonBtn'),seasonTitle=document.getElementById('seasonTitle');
+function seasonLabel(){const label=winter?'冬':'春';seasonTitle.textContent=label+' / Phase 7.1';seasonBtn.textContent=label+' ⇄';seasonBtn.setAttribute('aria-label','季節切替：'+label+'（押すと'+(winter?'春':'冬')+'）');}
+function changeSeason(){if(seasonTransition)return;seasonTransition={start:performance.now(),next:1-winter,changed:false};seasonBtn.disabled=true;}
+function updateSeason(now){if(!seasonTransition)return;const t=Math.max(0,Math.min(1,(now-seasonTransition.start)/3000));if(t>=.5&&!seasonTransition.changed){winter=seasonTransition.next;seasonTransition.changed=true;seasonLabel();}
+ const q=Math.sin(Math.PI*t);seasonFade.style.opacity=String(Math.pow(q,.85));if(t>=1){seasonFade.style.opacity='0';seasonTransition=null;seasonBtn.disabled=false;}}
+seasonLabel();seasonBtn.onclick=changeSeason;
+const reduceMistMotion=!!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 let postProgram=null,postBuf=null,postQ=-1,postTex=null,postFrame=null,postDepth=null,postW=0,postH=0,postOK=false,postInit=false;
 function setupPost(){if(postInit)return;postInit=true;try{postProgram=gl.createProgram();gl.attachShader(postProgram,shader(gl.VERTEX_SHADER,postVS));gl.attachShader(postProgram,shader(gl.FRAGMENT_SHADER,postFS));gl.linkProgram(postProgram);if(!gl.getProgramParameter(postProgram,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(postProgram));
 postQ=gl.getAttribLocation(postProgram,'q');postBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,postBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);postTex=gl.createTexture();postFrame=gl.createFramebuffer();postDepth=gl.createRenderbuffer();}catch(e){postProgram=null;console.warn('Optical glow unavailable',e)}}
@@ -522,25 +571,26 @@ gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,postTex);gl.texImage2
 for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
 gl.bindRenderbuffer(gl.RENDERBUFFER,postDepth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,postFrame);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,postTex,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,postDepth);postOK=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);return postOK}
 function sceneAttributes(){gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(const [i,name] of ['p','n','c'].entries()){let a=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,i*12)}gl.bindBuffer(gl.ARRAY_BUFFER,texBuf);let a=gl.getAttribLocation(prog,'t');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,12,0)}
-function showPost(){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cvs.width,cvs.height);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);for(const n of ['p','n','c','t'])gl.disableVertexAttribArray(gl.getAttribLocation(prog,n));gl.useProgram(postProgram);gl.bindBuffer(gl.ARRAY_BUFFER,postBuf);gl.enableVertexAttribArray(postQ);gl.vertexAttribPointer(postQ,2,gl.FLOAT,false,8,0);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,postTex);gl.uniform1i(gl.getUniformLocation(postProgram,'picture'),2);gl.uniform2f(gl.getUniformLocation(postProgram,'pixel'),1/postW,1/postH);gl.uniform1f(gl.getUniformLocation(postProgram,'dream'),gradeStrength);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disableVertexAttribArray(postQ);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.activeTexture(gl.TEXTURE0);}
+function showPost(){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cvs.width,cvs.height);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);for(const n of ['p','n','c','t'])gl.disableVertexAttribArray(gl.getAttribLocation(prog,n));gl.useProgram(postProgram);gl.bindBuffer(gl.ARRAY_BUFFER,postBuf);gl.enableVertexAttribArray(postQ);gl.vertexAttribPointer(postQ,2,gl.FLOAT,false,8,0);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,postTex);gl.uniform1i(gl.getUniformLocation(postProgram,'picture'),2);gl.uniform2f(gl.getUniformLocation(postProgram,'pixel'),1/postW,1/postH);gl.uniform1f(gl.getUniformLocation(postProgram,'dream'),gradeStrength);gl.uniform1f(gl.getUniformLocation(postProgram,'winter'),winter);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disableVertexAttribArray(postQ);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.activeTexture(gl.TEXTURE0);}
 
 
-const petalVS=`attribute vec4 origin,params;uniform vec3 eye,rt,up,fw;uniform float aspect,scale,clock,viewHeight;varying mediump float rot,fade,thin,tone;
+const petalVS=`attribute vec4 origin,params;uniform vec3 eye,rt,up,fw;uniform float aspect,scale,clock,viewHeight;uniform mediump float winter;varying mediump float rot,fade,thin,tone;
 void main(){
  float period=origin.y/params.x;
  float age=mod(clock+origin.w,period);
  float y=origin.y-age*params.x;
  float t=age+params.z;
  vec3 p=vec3(origin.x-.21*age+.20*sin(t*1.15)+.08*sin(t*2.4),y+.055*sin(t*2.1),origin.z+.10*age+.26*cos(t*.95));
+ if(winter>.5){p=vec3(origin.x-.064*age+.28*sin(t*.85),y+.045*sin(t*1.4),origin.z+.047*age+.19*cos(t*.77));}
  vec3 d=p-eye;float z=dot(d,fw);
  gl_Position=vec4(dot(d,rt)*scale/aspect,dot(d,up)*scale,1.002002*z-.2002002,z);
- gl_PointSize=clamp(viewHeight*scale*params.y/max(z,.2),2.0,25.);
+ gl_PointSize=clamp(viewHeight*scale*params.y/max(z,.2),winter>.5?1.25:2.0,winter>.5?16.:25.);
  fade=smoothstep(0.,.9,age)*smoothstep(.04,.42,y)*exp(-length(d)*.035);
  rot=t*(.65+params.w)+params.z;thin=.32+.68*abs(sin(t*1.9+params.z));tone=params.w;
  if(z<.12||y<.055)fade=0.;
 }`;
-const petalFS=`precision mediump float;varying mediump float rot,fade,thin,tone;
-void main(){vec2 q=gl_PointCoord*2.-1.;float co=cos(rot),si=sin(rot);q=mat2(co,-si,si,co)*q;
+const petalFS=`precision mediump float;uniform mediump float winter;varying mediump float rot,fade,thin,tone;
+void main(){vec2 q=gl_PointCoord*2.-1.;if(winter>.5){float a=(1.-smoothstep(.20,1.,length(q)))*fade;if(a<.014)discard;gl_FragColor=vec4(.96,.98,1.,a*.92);return;}float co=cos(rot),si=sin(rot);q=mat2(co,-si,si,co)*q;
  q.y/=thin;float shape=length(vec2(q.x*.94,q.y*1.28));float notch=1.-smoothstep(.04,.30,length(q-vec2(.89,0.)));
  float a=(1.-smoothstep(.78,1.,shape))*(1.-notch*.7)*fade;
  if(a<.014)discard;
@@ -553,17 +603,19 @@ for(const tree of LAYOUT.trees){
  for(let i=0;i<count;i++){let a=pr()*Math.PI*2,r=tree.canopy_d*.38*Math.sqrt(pr()),y=tree.height*(.68+.27*pr()),speed=.19+.20*pr();
  petalSeeds.push(tree.x+Math.cos(a)*r,y,tree.z+Math.sin(a)*r,pr()*y/speed,speed,.040+.033*pr(),pr()*30,pr());}
 }
-let petalProgram=null,petalBuf=null,petalAttrs=[],petalUniforms={};
+const snowSeeds=[];for(let i=0;i<(mobileProfile?620:1350);i++){let x=-3+pr()*42,z=-5+pr()*42,y=6+pr()*5,speed=.40+.44*pr();snowSeeds.push(x,y,z,pr()*y/speed,speed,.025+.040*pr(),pr()*30,pr());}
+let snowBuf=null,petalProgram=null,petalBuf=null,petalAttrs=[],petalUniforms={};
 try{petalProgram=gl.createProgram();gl.attachShader(petalProgram,shader(gl.VERTEX_SHADER,petalVS));gl.attachShader(petalProgram,shader(gl.FRAGMENT_SHADER,petalFS));gl.linkProgram(petalProgram);if(!gl.getProgramParameter(petalProgram,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(petalProgram));petalBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,petalBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(petalSeeds),gl.STATIC_DRAW);
- petalAttrs=['origin','params'].map(n=>gl.getAttribLocation(petalProgram,n));for(const n of ['eye','rt','up','fw','aspect','scale','clock','viewHeight'])petalUniforms[n]=gl.getUniformLocation(petalProgram,n);
+ snowBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(snowSeeds),gl.STATIC_DRAW);
+ petalAttrs=['origin','params'].map(n=>gl.getAttribLocation(petalProgram,n));for(const n of ['eye','rt','up','fw','aspect','scale','clock','viewHeight','winter'])petalUniforms[n]=gl.getUniformLocation(petalProgram,n);
 }catch(e){petalProgram=null;console.warn('Petals unavailable',e)}
 function drawPetals(fw,rt,up,scale,height){
  if(!petalProgram||reduceMistMotion)return;
  for(const n of ['p','n','c','t'])gl.disableVertexAttribArray(gl.getAttribLocation(prog,n));
- gl.useProgram(petalProgram);gl.bindBuffer(gl.ARRAY_BUFFER,petalBuf);
+ gl.useProgram(petalProgram);gl.bindBuffer(gl.ARRAY_BUFFER,winter?snowBuf:petalBuf);
  for(let i=0;i<2;i++){gl.enableVertexAttribArray(petalAttrs[i]);gl.vertexAttribPointer(petalAttrs[i],4,gl.FLOAT,false,32,i*16)}
- const p=petalUniforms;gl.uniform3f(p.eye,camera.x,eyeY(),camera.z);gl.uniform3fv(p.fw,fw);gl.uniform3fv(p.rt,rt);gl.uniform3fv(p.up,up);gl.uniform1f(p.aspect,cvs.width/cvs.height);gl.uniform1f(p.scale,scale);gl.uniform1f(p.clock,mistClock);gl.uniform1f(p.viewHeight,height);
- gl.depthMask(false);gl.drawArrays(gl.POINTS,0,petalSeeds.length/8);gl.depthMask(true);
+ const p=petalUniforms;gl.uniform3f(p.eye,camera.x,eyeY(),camera.z);gl.uniform3fv(p.fw,fw);gl.uniform3fv(p.rt,rt);gl.uniform3fv(p.up,up);gl.uniform1f(p.aspect,cvs.width/cvs.height);gl.uniform1f(p.scale,scale);gl.uniform1f(p.clock,mistClock);gl.uniform1f(p.viewHeight,height);gl.uniform1f(p.winter,winter);
+ gl.depthMask(false);gl.drawArrays(gl.POINTS,0,(winter?snowSeeds:petalSeeds).length/8);gl.depthMask(true);
  for(const a of petalAttrs)gl.disableVertexAttribArray(a);
 }
 
@@ -592,7 +644,7 @@ function move(dt){if(paused||document.hidden)return;
 }
 function resize(){let dpr=Math.min(window.devicePixelRatio||1,quality.dpr,quality.max/Math.max(1,cvs.clientWidth,cvs.clientHeight)),w=Math.max(1,Math.round(cvs.clientWidth*dpr)),h=Math.max(1,Math.round(cvs.clientHeight*dpr));if(cvs.width!==w||cvs.height!==h){cvs.width=w;cvs.height=h}gl.viewport(0,0,w,h)}
 const map=document.getElementById('map'),mc=map.getContext('2d');function drawMap(){if(!map.classList.contains('show'))return;const k=map.width/32;mc.clearRect(0,0,map.width,map.height);mc.fillStyle='#a5bb89';mc.fillRect(0,0,map.width,map.height);mc.strokeStyle='#d8c5a5';mc.lineWidth=9;mc.lineJoin='round';mc.beginPath();LAYOUT.route.forEach((p,i)=>i?mc.lineTo(p[0]*k,p[1]*k):mc.moveTo(p[0]*k,p[1]*k));mc.stroke();for(const p of planting){mc.fillStyle='#58774c';mc.beginPath();mc.arc(p.x*k,p.z*k,p.r*k*.65,0,7);mc.fill()}for(const t of LAYOUT.trees){mc.fillStyle='#e8c4c9';mc.beginPath();mc.arc(t.x*k,t.z*k,t.canopy_d/2*k,0,7);mc.fill()}for(const b of LAYOUT.buildings){mc.fillStyle='#a8796c';mc.beginPath();for(const [i,p] of [[b.x,b.z],[b.x+b.w,b.z],[b.x+b.w,b.z+b.d],[b.x,b.z+b.d]].entries()){const [x,z]=b.transform?gardenWorld(...p):p;i?mc.lineTo(x*k,z*k):mc.moveTo(x*k,z*k)}mc.closePath();mc.fill();mc.fillStyle='#fff';mc.font='bold 22px sans-serif';mc.textAlign='center';const cp=[b.x+b.w/2,b.z+b.d/2], [cx,cz]=b.transform?gardenWorld(...cp):cp;mc.fillText(b.id.length>2?'棟':b.id,cx*k,cz*k+8)}mc.save();mc.strokeStyle='#5f5145';mc.lineWidth=2;mc.beginPath();const gm=(x,z)=>{const [a,b]=gardenWorld(x,z);mc.moveTo(a*k,b*k)},gl=(x,z)=>{const [a,b]=gardenWorld(x,z);mc.lineTo(a*k,b*k)};gm(gL,gS);gl(gL,gN);gl(gR,gN);gl(gR,gS);let fx=gL;for(const [a,b] of garden.frontGates){gm(fx,gS);gl(a,gS);fx=b}gm(fx,gS);gl(gR,gS);mc.stroke();mc.restore();for(const p of LAYOUT.props){mc.fillStyle='#618d9b';mc.fillRect((p.x-p.footprint[0]/2)*k,(p.z-p.footprint[1]/2)*k,p.footprint[0]*k,p.footprint[1]*k)}mc.save();mc.translate(bench.x*k,bench.z*k);mc.fillStyle='#73513b';mc.strokeStyle='#fff5d8';mc.lineWidth=2;mc.beginPath();mc.arc(0,0,5.8,0,7);mc.fill();mc.stroke();mc.font='bold 17px sans-serif';mc.textAlign='center';mc.strokeStyle='#f5efda';mc.lineWidth=3;mc.strokeText('ベンチ',0,21);mc.fillText('ベンチ',0,21);mc.restore();mc.save();mc.fillStyle='#f3eee0';mc.fillRect(map.width-81,0,81,23);mc.fillStyle='#355665';mc.font='bold 16px sans-serif';mc.textAlign='right';mc.fillText('給水塔 ↗',map.width-5,17);mc.restore();mc.save();mc.translate(camera.x*k,camera.z*k);mc.rotate(-camera.yaw);mc.fillStyle='#20382e';mc.strokeStyle='#fff';mc.lineWidth=2;mc.beginPath();mc.moveTo(0,14);mc.lineTo(-7,-6);mc.lineTo(7,-6);mc.closePath();mc.fill();mc.stroke();mc.restore()}
-let frameCount=0;function render(now){if(now-last<quality.frame){requestAnimationFrame(render);return}let dt=Math.min(mobileProfile?.085:.05,(now-last)/1000);last=now;if(!paused&&!document.hidden&&!reduceMistMotion)mistClock+=Math.max(0,dt);const prevX=camera.x,prevZ=camera.z;move(dt);seatLabel();const moved=Math.hypot(camera.x-prevX,camera.z-prevZ);updateSound(moved,dt,now);if(moved>1e-6)gaitPhase=(gaitPhase+moved/0.86*2*Math.PI)%(2*Math.PI);const target=bobEnabled&&dt>0?0.028*Math.min(1,moved/(1.65*dt)):0;gaitAmp+=(target-gaitAmp)*(1-Math.exp(-dt*(target>gaitAmp?9:14)));eyeBob=gaitAmp*Math.sin(gaitPhase);if(Math.abs(gaitAmp)<0.0001){gaitAmp=0;eyeBob=0}resize();let optical=ensurePost(cvs.width,cvs.height);gl.bindFramebuffer(gl.FRAMEBUFFER,optical?postFrame:null);gl.viewport(0,0,optical?postW:cvs.width,optical?postH:cvs.height);sceneAttributes();gl.clearColor(.965+.010*gradeStrength,.953+.008*gradeStrength,.928+.018*gradeStrength,1);document.getElementById('screen').classList.toggle('fallback',!optical&&gradeStrength===1);let sy=Math.sin(camera.yaw),cy=Math.cos(camera.yaw),sp=Math.sin(camera.pitch),cp=Math.cos(camera.pitch),fw=[sy*cp,sp,cy*cp],rt=[-cy,0,sy],up=cross(rt,fw);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(U.eye,camera.x,eyeY(),camera.z);gl.uniform3fv(U.fw,fw);gl.uniform3fv(U.rt,rt);gl.uniform3fv(U.up,up);gl.uniform1f(U.aspect,cvs.width/cvs.height);const lensScale=Math.min(1/Math.tan(spawn.fov_deg*Math.PI/360),(cvs.width/cvs.height)/Math.tan(52*Math.PI/360));gl.uniform1f(U.scale,lensScale);gl.uniform1f(U.texReady,texReady);gl.uniform1i(U.atlas,0);gl.uniform1i(U.shadowTex,1);gl.uniform1f(U.shadowReady,shadowReady);gl.uniform1f(U.dream,gradeStrength);gl.uniform1f(U.mistTime,mistClock);gl.uniform3f(U.mistEye,camera.x,eyeY(),camera.z);gl.uniform1f(U.lifeTime,reduceMistMotion?0:mistClock);gl.drawArrays(gl.TRIANGLES,0,data.length/9);drawPetals(fw,rt,up,lensScale,optical?postH:cvs.height);if(optical)showPost();drawMap();if(++frameCount===1)loadingNotice.classList.add("hidden");requestAnimationFrame(render)}
+let frameCount=0;function render(now){if(now-last<quality.frame){requestAnimationFrame(render);return}let dt=Math.min(mobileProfile?.085:.05,(now-last)/1000);last=now;updateSeason(now);if(!paused&&!document.hidden&&!reduceMistMotion)mistClock+=Math.max(0,dt);const prevX=camera.x,prevZ=camera.z;move(dt);seatLabel();const moved=Math.hypot(camera.x-prevX,camera.z-prevZ);updateSound(moved,dt,now);if(moved>1e-6)gaitPhase=(gaitPhase+moved/0.86*2*Math.PI)%(2*Math.PI);const target=bobEnabled&&dt>0?0.028*Math.min(1,moved/(1.65*dt)):0;gaitAmp+=(target-gaitAmp)*(1-Math.exp(-dt*(target>gaitAmp?9:14)));eyeBob=gaitAmp*Math.sin(gaitPhase);if(Math.abs(gaitAmp)<0.0001){gaitAmp=0;eyeBob=0}resize();let optical=ensurePost(cvs.width,cvs.height);gl.bindFramebuffer(gl.FRAMEBUFFER,optical?postFrame:null);gl.viewport(0,0,optical?postW:cvs.width,optical?postH:cvs.height);sceneAttributes();if(winter)gl.clearColor(.89,.923,.95,1);else gl.clearColor(.965+.010*gradeStrength,.953+.008*gradeStrength,.928+.018*gradeStrength,1);document.getElementById('screen').classList.toggle('fallback',!optical&&gradeStrength===1);let sy=Math.sin(camera.yaw),cy=Math.cos(camera.yaw),sp=Math.sin(camera.pitch),cp=Math.cos(camera.pitch),fw=[sy*cp,sp,cy*cp],rt=[-cy,0,sy],up=cross(rt,fw);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(U.eye,camera.x,eyeY(),camera.z);gl.uniform3fv(U.fw,fw);gl.uniform3fv(U.rt,rt);gl.uniform3fv(U.up,up);gl.uniform1f(U.aspect,cvs.width/cvs.height);const lensScale=Math.min(1/Math.tan(spawn.fov_deg*Math.PI/360),(cvs.width/cvs.height)/Math.tan(52*Math.PI/360));gl.uniform1f(U.scale,lensScale);gl.uniform1f(U.texReady,texReady);gl.uniform1i(U.atlas,0);gl.uniform1i(U.shadowTex,1);gl.uniform1f(U.shadowReady,shadowReady);gl.uniform1f(U.dream,gradeStrength);gl.uniform1f(U.mistTime,mistClock);gl.uniform3f(U.mistEye,camera.x,eyeY(),camera.z);gl.uniform1f(U.lifeTime,reduceMistMotion?0:mistClock);gl.uniform1f(U.winter,winter);gl.drawArrays(gl.TRIANGLES,0,winter?data.length/9:springVertexCount);drawPetals(fw,rt,up,lensScale,optical?postH:cvs.height);if(optical)showPost();drawMap();if(++frameCount===1)loadingNotice.classList.add("hidden");requestAnimationFrame(render)}
 let active=null,px=0,py=0,dragSign=1;function adjust(dx,dy,sign=1){camera.yaw-=dx*.004*sign;camera.pitch=Math.max(-1.05,Math.min(1.05,camera.pitch+dy*.004))}
 cvs.addEventListener('pointerdown',e=>{if(active!==null)return;active=e.pointerId;dragSign=e.pointerType==='touch'?-1:1;px=e.clientX;py=e.clientY;cvs.setPointerCapture(e.pointerId);cvs.focus({preventScroll:true});e.preventDefault()});cvs.addEventListener('pointermove',e=>{if(e.pointerId===active){adjust(e.clientX-px,e.clientY-py,dragSign);px=e.clientX;py=e.clientY}});for(const n of ['pointerup','pointercancel','lostpointercapture'])cvs.addEventListener(n,e=>{if(e.pointerId===active){active=null;dragSign=1}});
 const allowed=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat){toggleSeat();e.preventDefault();return}if(allowed.has(e.code)){keys.add(e.code);e.preventDefault()}});addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>keys.clear());
@@ -629,8 +681,8 @@ function initAmbient(){
 function ambientState(){if(!audioCtx||!ambGain)return;ambGain.gain.setTargetAtTime(soundOn&&ambientEnabled.checked?.58:0,audioCtx.currentTime,.10)}
 function footstep(){
  if(!audioCtx||audioCtx.state!=='running'||!footBuffer)return;
- const src=audioCtx.createBufferSource();src.buffer=footBuffer;src.playbackRate.value=.90+Math.random()*.23;
- const f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();f.type='lowpass';f.frequency.value=850+Math.random()*450;g.gain.value=.11+Math.random()*.04;src.connect(f).connect(g).connect(ambGain);src.start();
+ const src=audioCtx.createBufferSource();src.buffer=footBuffer;src.playbackRate.value=winter?.72+Math.random()*.18:.90+Math.random()*.23;
+ const f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();f.type='lowpass';f.frequency.value=winter?2200+Math.random()*600:850+Math.random()*450;g.gain.value=winter?.084+Math.random()*.03:.11+Math.random()*.04;src.connect(f).connect(g).connect(ambGain);src.start();
 }
 function bird(){
  if(!audioCtx||audioCtx.state!=='running')return;
@@ -641,7 +693,7 @@ function updateSound(moved,dt,now){
  if(!soundOn||!ambientEnabled.checked||paused||document.hidden){stepDistance=0;return}
  if(moved>0){stepDistance+=moved;if(stepDistance>=.43){stepDistance-=.43;footstep()}}
  if(!birdAt)birdAt=now+6500;
- if(now>birdAt){bird();birdAt=now+10000+Math.random()*15000}
+ if(now>birdAt){if(!winter)bird();birdAt=now+10000+Math.random()*15000}
 }
 soundBtn.onclick=async()=>{
  if(soundBusy)return;
@@ -657,6 +709,6 @@ ambientEnabled.onchange=ambientState;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundOn){soundOn=false;music?.pause();ambientState();audioLabel()}});
 audioLabel();
 
-window.__walkTest={petals:()=>petalProgram?petalSeeds.length/8:0,sound:()=>soundOn,grade:()=>gradeStrength,mistTime:()=>mistClock,shadowReady:()=>shadowReady,postReady:()=>postOK,textureReady:()=>texReady,eyeHeight:()=>eyeY(),planting,state:()=>({...camera}),blocked,walk,reset,adjust,triangles:data.length/27,obstacles:obstacles.map(o=>({...o})),layout:LAYOUT,gardenWorld,gardenLocal,profile:()=>({mobile:mobileProfile,...quality,musicSource}),seatNearby,toggleSeat,seated:()=>seated,ready:true};
+window.__walkTest={season:()=>winter?"winter":"spring",changeSeason,transition:()=>seasonTransition!==null,snowflakes:()=>snowSeeds.length/8,springTriangles:springVertexCount/3,petals:()=>petalProgram?petalSeeds.length/8:0,sound:()=>soundOn,grade:()=>gradeStrength,mistTime:()=>mistClock,shadowReady:()=>shadowReady,postReady:()=>postOK,textureReady:()=>texReady,eyeHeight:()=>eyeY(),planting,state:()=>({...camera}),blocked,walk,reset,adjust,triangles:data.length/27,obstacles:obstacles.map(o=>({...o})),layout:LAYOUT,gardenWorld,gardenLocal,profile:()=>({mobile:mobileProfile,...quality,musicSource}),seatNearby,toggleSeat,seated:()=>seated,ready:true};
 requestAnimationFrame(render);
 </script></body></html>
