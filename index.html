@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><title>阿佐ヶ谷住宅。春・歩行試作</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><title>阿佐ヶ谷住宅。四季と天候</title>
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#e5ded1;color:#fff;font-family:system-ui,-apple-system,sans-serif;touch-action:none}#scene{display:block;width:100%;height:100%;touch-action:none;outline:none}#screen{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 48%,rgba(96,68,91,.07) 100%);}#top{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;text-shadow:0 1px 8px #302b25a0}#title{font-size:15px;font-weight:600;letter-spacing:.08em}#title span{display:block;font-size:10px;font-weight:400;opacity:.8;letter-spacing:.12em}#actions{display:flex;gap:6px;pointer-events:auto;}button{font:inherit;color:#fff;background:#283a32a8;border:1px solid #ffffff42;border-radius:8px;padding:9px 12px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}button:active{background:#e5e8d6b5;color:#1f382a}#hint{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:7px 14px;background:#293a308a;border-radius:30px;color:#fff;font-size:12px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 4px #222}#mobileHint{display:none}#pad{display:none;position:fixed;left:max(13px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));grid-template:repeat(2,49px)/repeat(3,49px);gap:5px;touch-action:none}#pad button{font-size:20px;padding:0;touch-action:none;user-select:none; -webkit-user-select:none}#pad .up{grid-column:2}#pad .left{grid-column:1;grid-row:2}#pad .down{grid-column:2;grid-row:2}#pad .right{grid-column:3;grid-row:2}#map{position:fixed;right:max(14px,env(safe-area-inset-right));top:66px;background:#29382de0;border:1px solid #ffffff55;border-radius:10px;display:none;width:154px;height:154px;pointer-events:none}#map.show{display:block}#error{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:28px;background:#eee5da;color:#3b463b;line-height:1.7}#error.show{display:flex}#help{display:none;position:fixed;inset:0;background:#18282080;align-items:center;justify-content:center;z-index:5;padding:18px}#help.show{display:flex}#help article{background:#f6f0e4;color:#28352e;border-radius:15px;padding:23px;width:min(420px,100%);line-height:1.7;box-shadow:0 8px 40px #0003}#help h2{margin:0 0 12px;font-size:21px}#help button{background:#415c46;margin-top:8px;width:100%}#help p{margin:5px 0;font-size:14px}@media(pointer:coarse),(max-width:650px){#pad{display:grid}#hint{left:auto;right:12px;bottom:max(12px,env(safe-area-inset-bottom));transform:none;font-size:11px;white-space:normal;max-width:134px;border-radius:8px}#desktopHint{display:none}#mobileHint{display:inline}#map{width:128px;height:128px}#title{font-size:13px}button{padding:8px 10px;font-size:12px}}
-#gradeBtn{white-space:nowrap;min-width:80px}#gradeBtn[aria-pressed="true"]{background:#756275bd}#screen.fallback{background:radial-gradient(ellipse at 45% 4%,rgba(255,244,226,.26),transparent 62%),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(100,68,108,.13) 100%)}@media(max-width:380px){#top{left:9px;right:9px;gap:5px}#actions{gap:3px}#actions button{padding:8px 6px}#gradeBtn{min-width:0}#title span{letter-spacing:0;font-size:9px}}#soundBtn{position:fixed;right:max(15px,env(safe-area-inset-right));bottom:56px;pointer-events:auto;white-space:nowrap}#soundBtn[aria-pressed="true"]{background:#526653cf}#soundCredit{font-size:12px;color:#586256}#audioOptions{display:flex;flex-direction:column;gap:7px;margin:10px 0}#audioOptions label{display:flex;align-items:center;gap:9px;font-size:13px}#audioOptions input[type=range]{width:145px;accent-color:#647a63;touch-action:auto}#audioOptions input[type=checkbox]{accent-color:#647a63}#help article{max-height:90vh;overflow-y:auto;touch-action:pan-y}@media(pointer:coarse),(max-width:650px){#soundBtn{bottom:max(75px,calc(env(safe-area-inset-bottom) + 70px));right:12px}} #loading{position:fixed;inset:0;background:#eee6dc;color:#50483e;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9;font-size:15px;line-height:1.8;pointer-events:none}#loading.hidden{display:none}#loading small{display:block;color:#766d61;max-width:300px;margin:6px auto;font-size:12px}#error{z-index:10}html,body{height:100%;height:100dvh}#scene{height:100%;height:100dvh;image-rendering:auto}#soundBtn{bottom:max(90px,calc(env(safe-area-inset-bottom) + 76px))} @media(max-width:450px){#pad{display:grid}#actions{gap:3px}#actions button{padding:8px 6px;font-size:11px}#title span{font-size:9px;letter-spacing:0}#top{gap:4px;left:9px;right:9px}#gradeBtn{min-width:0}#pad{grid-template:repeat(2,54px)/repeat(3,54px)}#hint{max-width:125px}} #seatBtn{position:fixed;left:50%;bottom:max(64px,calc(env(safe-area-inset-bottom) + 55px));transform:translateX(-50%);font-size:15px;padding:11px 22px;background:#3f5144dd;white-space:nowrap;z-index:2}#seatBtn[hidden]{display:none}#seatBtn[aria-pressed="true"]{background:#72604ddd}@media(pointer:coarse),(max-width:650px){#seatBtn{bottom:max(139px,calc(env(safe-area-inset-bottom) + 125px))}} #top{flex-wrap:wrap;row-gap:6px}#actions{margin-left:auto}#help article{max-height:calc(100dvh - 36px)}@media(max-width:360px){#title{width:100%}#actions{margin-left:0}#map{top:94px}}@media(max-height:430px) and (pointer:coarse){#pad{grid-template:repeat(2,43px)/repeat(3,43px);bottom:max(9px,env(safe-area-inset-bottom))}#seatBtn{bottom:max(16px,env(safe-area-inset-bottom))}#soundBtn{bottom:max(78px,calc(env(safe-area-inset-bottom) + 70px))}#hint{right:max(12px,env(safe-area-inset-right));max-width:150px}#map{width:108px;height:108px;top:55px}} </style></head><body>
-<div id="loading"><div>阿佐ヶ谷住宅を読み込み中…<small>この表示が消えない場合は、プレビューではなくJavaScriptとWebGLが有効なブラウザで開いてください。</small></div></div><canvas id="scene" aria-label="阿佐ヶ谷住宅の3D散策空間" tabindex="0"></canvas><div id="screen"></div>
-<div id="top"><div id="title">阿佐ヶ谷住宅。<span>春 / Phase 6.6</span></div><div id="actions"><button id="gradeBtn" aria-pressed="true" title="漂う霧と従来の色調を比較">演出：霧</button><button id="mapBtn" aria-pressed="false">地図</button><button id="resetBtn">戻る</button><button id="helpBtn" aria-label="操作方法">?</button></div></div>
+#gradeBtn{white-space:nowrap;min-width:80px}#gradeBtn[aria-pressed="true"]{background:#756275bd}#screen.fallback{background:radial-gradient(ellipse at 45% 4%,rgba(255,244,226,.26),transparent 62%),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(100,68,108,.13) 100%)}@media(max-width:380px){#top{left:9px;right:9px;gap:5px}#actions{gap:3px}#actions button{padding:8px 6px}#gradeBtn{min-width:0}#title span{letter-spacing:0;font-size:9px}}#soundBtn{position:fixed;right:max(15px,env(safe-area-inset-right));bottom:56px;pointer-events:auto;white-space:nowrap}#soundBtn[aria-pressed="true"]{background:#526653cf}#soundCredit{font-size:12px;color:#586256}#audioOptions{display:flex;flex-direction:column;gap:7px;margin:10px 0}#audioOptions label{display:flex;align-items:center;gap:9px;font-size:13px}#audioOptions input[type=range]{width:145px;accent-color:#647a63;touch-action:auto}#audioOptions input[type=checkbox]{accent-color:#647a63}#help article{max-height:90vh;overflow-y:auto;touch-action:pan-y}@media(pointer:coarse),(max-width:650px){#soundBtn{bottom:max(75px,calc(env(safe-area-inset-bottom) + 70px));right:12px}} #loading{position:fixed;inset:0;background:#eee6dc;color:#50483e;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9;font-size:15px;line-height:1.8;pointer-events:none}#loading.hidden{display:none}#loading small{display:block;color:#766d61;max-width:300px;margin:6px auto;font-size:12px}#error{z-index:10}html,body{height:100%;height:100dvh}#scene{height:100%;height:100dvh;image-rendering:auto}#soundBtn{bottom:max(90px,calc(env(safe-area-inset-bottom) + 76px))} @media(max-width:450px){#pad{display:grid}#actions{gap:3px}#actions button{padding:8px 6px;font-size:11px}#title span{font-size:9px;letter-spacing:0}#top{gap:4px;left:9px;right:9px}#gradeBtn{min-width:0}#pad{grid-template:repeat(2,54px)/repeat(3,54px)}#hint{max-width:125px}} #seatBtn{position:fixed;left:50%;bottom:max(64px,calc(env(safe-area-inset-bottom) + 55px));transform:translateX(-50%);font-size:15px;padding:11px 22px;background:#3f5144dd;white-space:nowrap;z-index:2}#seatBtn[hidden]{display:none}#seatBtn[aria-pressed="true"]{background:#72604ddd}@media(pointer:coarse),(max-width:650px){#seatBtn{bottom:max(139px,calc(env(safe-area-inset-bottom) + 125px))}} #top{flex-wrap:wrap;row-gap:6px}#actions{margin-left:auto}#help article{max-height:calc(100dvh - 36px)}@media(max-width:360px){#title{width:100%}#actions{margin-left:0}#map{top:94px}}@media(max-height:430px) and (pointer:coarse){#pad{grid-template:repeat(2,43px)/repeat(3,43px);bottom:max(9px,env(safe-area-inset-bottom))}#seatBtn{bottom:max(16px,env(safe-area-inset-bottom))}#soundBtn{bottom:max(78px,calc(env(safe-area-inset-bottom) + 70px))}#hint{right:max(12px,env(safe-area-inset-right));max-width:150px}#map{width:108px;height:108px;top:55px}} #seasonFade{position:fixed;inset:0;background:#edf1f3;opacity:0;pointer-events:none;z-index:8}#seasonBtn{background:#667a87dd;white-space:nowrap}#seasonBtn:disabled{opacity:.75}@media(max-width:450px){#actions{gap:3px}#actions button{padding:8px 5px}#title{font-size:13px}}@media(max-width:400px){#title{width:100%}#actions{margin-left:0}#map{top:94px}}#seasonChoices{display:flex;gap:0;align-self:stretch;border:1px solid #ffffff50;border-radius:8px;overflow:hidden;background:#39483cb0}#seasonChoices button{border:0;border-radius:0;background:transparent;padding:9px 12px;min-width:36px}#seasonChoices button[aria-pressed="true"]{background:#a7957ce0;color:white}#seasonChoices button:disabled{opacity:.75}#seasonChoices button+button{border-left:1px solid #ffffff30}@media(max-width:650px){#seasonChoices button{min-width:30px;padding:8px 7px}#actions{flex-wrap:wrap;justify-content:flex-end}}@media(max-width:400px){#actions{justify-content:flex-start}}
+</style></head><body>
+<div id="loading"><div>阿佐ヶ谷住宅を読み込み中…<small>この表示が消えない場合は、プレビューではなくJavaScriptとWebGLが有効なブラウザで開いてください。</small></div></div><canvas id="scene" aria-label="阿佐ヶ谷住宅の3D散策空間" tabindex="0"></canvas><div id="screen"></div><div id="seasonFade" aria-hidden="true"></div>
+<div id="top"><div id="title">阿佐ヶ谷住宅。<span id="seasonTitle">春・晴 / Phase 7.11</span></div><div id="actions"><div id="seasonChoices" role="group" aria-label="季節を選ぶ"><button id="season0" aria-label="春" aria-pressed="true">春</button><button id="season1" aria-label="夏" aria-pressed="false">夏</button><button id="season2" aria-label="秋" aria-pressed="false">秋</button><button id="season3" aria-label="冬" aria-pressed="false">冬</button></div><button id="gradeBtn" aria-pressed="true" title="漂う霧と従来の色調を比較">演出：霧</button><button id="mapBtn" aria-pressed="false">地図</button><button id="resetBtn">戻る</button><button id="helpBtn" aria-label="操作方法">?</button></div></div>
 <canvas id="map" width="308" height="308" aria-label="位置を示す簡易地図"></canvas>
 <div id="pad" aria-label="移動操作"><button class="up" data-key="KeyW" aria-label="前進">↑</button><button class="left" data-key="KeyA" aria-label="左旋回">↶</button><button class="down" data-key="KeyS" aria-label="後退">↓</button><button class="right" data-key="KeyD" aria-label="右旋回">↷</button></div>
 <div id="hint"><span id="desktopHint">↑↓ / W S：前後　←→ / A D：旋回　ドラッグ：見回す</span><span id="mobileHint">上下：前後　左右：旋回<br>指で景色を掴んで見回す</span></div>
-<button id="seatBtn" hidden aria-pressed="false">座る</button><button id="soundBtn" aria-pressed="false" aria-label="音を再生">音：OFF</button><div id="help"><article><h2>春の庭を歩く</h2><p>PC：上下キー／W・Sで前後に移動、左右キー／A・Dで旋回。画面ドラッグでも見回せます。</p><p>スマートフォン：上下ボタンで前後移動、左右ボタンで旋回。指で景色を掴むようにドラッグして見回せます。左右のみ従来のドラッグ方向を反転しています。</p><p>端末に合わせて描画解像度・花びら・霧・音質を自動調整します。</p><p>「地図」で現在位置・ベンチ・給水塔の方向を表示。ベンチの近くで「座る」（PCは E）を押すと座れます。「立つ」で散策に戻ります。「戻る」で入口へ。</p><p>「演出：霧」を押すと、同じ位置のまま霧のない色調（4.4）に切り替わります。桜の花びらと風、環境音を追加しました。</p><p id="soundCredit">Music: Sunlight — Chihei Hatakeyama</p><div id="audioOptions"><label>音楽の音量 <input id="musicLevel" type="range" min="0" max="100" value="72" aria-label="音楽の音量"></label><label><input id="ambientEnabled" type="checkbox" checked>風・鳥・足音</label></div><p><button id="bobBtn" aria-pressed="true">歩行の揺れ：ON</button></p><button id="closeHelp">歩く</button></article></div><div id="error">このブラウザでは3D描画を起動できません。<br>SafariまたはChromeでHTMLを開き直してください。</div>
+<button id="seatBtn" hidden aria-pressed="false">座る</button><button id="soundBtn" aria-pressed="false" aria-label="音を再生">音：OFF</button><div id="help"><article><h2>四季の庭を歩く</h2><p>春・夏・秋・冬のボタンで好きな季節へ直接切替。歩いている場所、視線、ベンチに座った状態を保ったまま、約3秒で景色が変わります。</p><p>天候は60〜120秒のランダム間隔で自動的に変わります。季節を切り替えても天候と残り時間は引き継がれます。春・夏・秋は雨が降ったり止んだりし、冬は積雪を残したまま雪が降ったり止んだりします。雨の間は花びらや落ち葉が舞いません。</p><p>PC：上下キー／W・Sで前後に移動、左右キー／A・Dで旋回。画面ドラッグでも見回せます。</p><p>スマートフォン：上下ボタンで前後移動、左右ボタンで旋回。指で景色を掴むようにドラッグして見回せます。左右のみ従来のドラッグ方向を反転しています。</p><p>端末に合わせて描画解像度・花びら・雪・霧・音質を自動調整します。</p><p>「地図」で現在位置・ベンチ・給水塔の方向を表示。ベンチの近くで「座る」（PCは E）を押すと座れます。「立つ」で散策に戻ります。「戻る」で入口へ。</p><p>「演出：霧」を押すと、同じ位置のまま霧のない色調（4.4）に切り替わります。桜の花びらと風、環境音を追加しました。</p><p id="soundCredit">Music: Sunlight — Chihei Hatakeyama</p><div id="audioOptions"><label>音楽の音量 <input id="musicLevel" type="range" min="0" max="100" value="72" aria-label="音楽の音量"></label><label><input id="ambientEnabled" type="checkbox" checked>風・雨・鳥・足音</label></div><p><button id="bobBtn" aria-pressed="true">歩行の揺れ：ON</button></p><button id="closeHelp">歩く</button></article></div><div id="error">このブラウザでは3D描画を起動できません。<br>SafariまたはChromeでHTMLを開き直してください。</div>
 
 <script>
 'use strict';
@@ -16,31 +17,59 @@ const loadingNotice=document.getElementById('loading'),errorNotice=document.getE
 function showMobileError(message){loadingNotice.classList.add('hidden');errorNotice.textContent=message;errorNotice.classList.add('show')}
 window.addEventListener('error',e=>{if(!window.__walkTest?.ready)showMobileError('3D空間の読み込みに失敗しました。Safari / Chromeで開き直してください。')});
 
-const LAYOUT={"project":"阿佐ヶ谷住宅 春・桜爛漫","phase":6.6,"status":"review_required","date":"2026-12-22","scope":"非公開・オリジナル配置・季節固定・実測復元ではない","coordinate_system":{"unit":"m","origin":"平面図左上","x":"右向き","z":"下向き","y":"上向き","bounds":[32,32]},"buildings":[{"id":"46","x":3,"z":17,"w":10,"d":8,"eave_height":5.5,"ridge_height":6.7,"floors":2,"source":"IMG_0816.JPG / IMG_9757.JPG"},{"id":"45","x":3,"z":5,"w":10,"d":8,"eave_height":5.5,"ridge_height":6.7,"floors":2,"source":"IMG_0816.JPG / IMG_9757.JPG"},{"id":"21","x":19.55,"z":1.45,"w":10,"d":6,"eave_height":5.5,"ridge_height":6.7,"floors":2,"source":"45・46号棟の形状を参考にした創作配置","bays":4,"transform":{"pivot":[24.55,4.45],"degrees":-16,"offset":[0,-1.45]},"number_reference":"IMG_2117.JPG（13号棟の同方向の妻壁）・IMG_2150.JPG（26号棟の数字形状）；21号棟の実写は未特定。","centeredBays":true}],"trees":[{"id":"主桜","x":22,"z":23,"canopy_d":9,"trunk_d":0.75,"height":5.85},{"id":"桜2","x":17,"z":5,"canopy_d":6,"height":5.0},{"id":"桜3","x":29,"z":17,"canopy_d":6,"height":5.0},{"id":"桜4","x":7,"z":29,"canopy_d":5,"height":5.0},{"id":"桜5","x":2,"z":3,"canopy_d":5,"height":5.0}],"props":[{"id":"滑り台","x":21.5,"z":19,"footprint":[1.65,2.5],"color":"退色した水色","height":1.5},{"id":"ブランコ","x":24,"z":15.5,"footprint":[3.2,1.6],"color":"白い鉄枠・木の座面","height":2.05}],"route":[[16,30],[16,22],[17,16],[18,10.9],[20.882257,9.981415],[28.283972,7.859008],[28.8,9.5],[28,12],[28,20],[24,28],[16,30]],"walkable":"建物・樹幹・遊具枠以外の芝地と小径。ルートは参考のみ。外周の生垣と木で境界を隠す。","spawn":{"x":16,"z":29,"height":1.65,"look_at":[14,10],"fov_deg":65},"lighting":"4.4c：空間内に濃淡のある薄霧がゆっくり漂う。白飛びと全画面のにじみを抑え、輪郭を残す。","audio":{"track":"Sunlight","artist":"Chihei Hatakeyama","source":"Sunlight_.wav（ユーザーのDropbox原音）","bitrate_kbps":{"mobile":64,"desktop":128},"duration_seconds":599.52,"permission":"ユーザーから使用許可あり","ambience":"合成した風・鳥・足音。実地録音ではない。"},"reference_photos":["桜/IMG_0816.JPG","春/IMG_9757.JPG","緑/IMG_2024.JPG"],"review_notes":["45・46号棟を元写真とユーザー確認に基づき2階建てに修正。背景棟も同形式と仮定。","高さは目安：住棟の軒5.5m、棟6.7m、主桜の頂部5.85m。実測ではない。","遊具は中央緑地内に移設。小径を遮らない配置。","左右矢印/A・Dは旋回、上下矢印/W・Sは前進後退。","写真テクスチャ・音楽は未適用。","住棟周囲・外周に常緑樹、低木、生垣、シュロを増設。中央コモンは植栽を入れない。配置は創作。","歩行移動距離に連動した上下動（最大振幅約3cm）、停止時は減衰。操作説明から切替可能。","建物の写真テクスチャを適用。外壁・屋根・木部・ガラス・板戸・コンクリートはアーカイブの部分写真を透視補正し、繰り返し貼付。46は原写真の文字、45は46の4と5号棟の5の合成。裏面や見えない箇所の材質は創作補完。芝生・植栽・音楽は次フェーズ。","棟番号を妻壁左上へ修正（実写比率の目視推定）。芝生と小径に写真素材を貼付し、道の縁を不規則に。コモン・建物・遊具の配置と歩行操作は維持。","桜・常緑樹・低木を実写由来の透過テクスチャを重ねた立体カードへ変更。幹・枝は実写の樹皮に置換。シュロの葉は細い立体葉を用いた近似。植栽位置・衝突・コモン・操作は維持。","写真集の淡い紫の陰影・春の白いハイライトを参考に全体の色調を統一。現行の立体形状から地面の静的な影を生成し、柔らかい光のにじみを後処理で追加。音楽・風・花びら等の動的演出は次段階。","4.4b：色・光の演出強化。前版4.4との切替可能。配置・歩行操作は不変。","4.4c：世界座標上の密度場を時間変化させ、視線に沿って積算。白飛び・光のにじみを弱めた。霧の比較切替あり。","Phase 5：光と霧、建物配置、歩行は4.4cを維持。桜・植栽の微細な揺れと3D花びら、音源・環境音を追加。","スマホ用試作：音源64kbpsステレオ、写真素材WebP可逆圧縮、描画最大720px、描画回数制限、霧・花びらの演算数調整。","5.1：タッチのドラッグ操作のみ、景色を掴んで動かす向きに変更。マウス・方向ボタンは従来どおり。","5.2：タッチの左右ドラッグのみ反転。上下ドラッグは初版と同じ向きに戻した。","5.3：写真集の給水塔のシルエットを参考に、B方向の遠景モデルを追加。歩行範囲・操作・音源は5.2を維持。","5.4：給水塔の幅を1.24倍に変更。位置、高さ、他の空間や操作は維持。","5.5：春の写真を参考にした朽ちた木のベンチを主桜のそばに配置。近づくと座れる。給水塔とコモンの方向を向く。","6.0：5.5の共通空間を維持。端末別レンダリングと写真・音声素材を自動選択。PC側128kbps・高画質PNG、スマホ側64kbps・WebP。素材は外部ファイル化。","6.1：背景住棟を奥へ約1.55m移動し、45・46号棟と同じ幅10m・4面に統一。四周の古い縦格子柵と庭の低木、南側の門2箇所を追加。既存小径は維持。","6.2：庭の植栽を増やし、暫定のパラボラアンテナを設置。木製ベンチの脚を木材に修正。","6.3：背景住棟と庭全体を16度回転し、奥に1.45m移動。ベンチから妻壁がよく見える角度に。既存小径・ベンチ・給水塔は維持。","6.4：給水塔前を21号棟とする。21の数字は13号棟の同方向の妻壁（IMG_2117.JPG）と26号棟の文字（IMG_2150.JPG）を参考にした暫定形状・位置。小径を庭前柵と同じ16度の傾きにして接続。","6.5：21号棟の脇・背後に背のある常緑樹6本を追加し、前庭の両端の若木2本を高くする。建物・番号・柵・道・中央コモンは維持。","6.6：21号棟の窓・手摺・ベランダ・1階板戸の4面を建物幅の中心に揃える。45・46号棟やその他の配置は維持。"],"common":{"description":"コモン（中央緑地）：桜の樹冠は縁から張り出しても、内部は芝生・遊具だけ。","bounds":[18.5,10.5,27.3,21.8]},"texture_sources":{"外壁":"IMG_1849.JPG","赤い屋根":"IMG_1653.JPG","バルコニー・窓・板戸":"IMG_2068.JPG","コンクリート":"IMG_1649.JPG","46の文字":"IMG_9757.JPG","45の文字":"IMG_9757.JPG / IMG_1849.JPG","芝生":"IMG_2123.JPG / IMG_2120.JPG","小径":"IMG_2120.JPG / IMG_2147.JPG","桜の花・枝":"IMG_1219.JPG / IMG_0828.JPG","常緑樹・低木":"IMG_2068.JPG / IMG_2147.JPG","樹皮":"IMG_0741.JPG","シュロ参考":"IMG_0549.JPG"},"variant":"responsive","landmarks":[{"id":"給水塔","x":40,"z":-12,"height":26.0,"direction":"B（右上のマップ外）","source":"写真集 阿佐ヶ谷住宅 PDF 13ページ目（見開き下段右、印刷ページ22付近）","note":"遠景モデル、寸法・位置は演出上の推定。歩行範囲外。","widthScale":1.24}],"bench":{"id":"木のベンチ","x":19.2,"z":22.1,"width":1.85,"depth":0.39,"seatHeight":0.445,"eyeHeight":1.19,"yaw":2.593874012875512,"source":"桜/IMG_0747.JPG, IMG_0750.JPG, IMG_0753.JPG","note":"背もたれなし、三枚の板と風化した木製脚。写真参照の形状・手続き的材質。配置と寸法は演出上の推定。"},"garden":{"building":"21","bounds":[18.65,0.52,30.32,8.65],"frontGates":[[20.72,22.12],[26.96,28.36]],"fenceHeight":0.8,"postHeight":0.98,"source":"18510016.jpg（analog/demi/Resized）","note":"手入れが止まった庭、風化した木柵と門柱、背の高い不揃いな低木・若木。実測ではない。","antenna":{"x":24.9,"z":7.98,"height":2.22,"diameter":0.88,"note":"依頼者の記憶による仮の形状と配置。"},"transform":{"pivot":[24.55,4.45],"degrees":-16,"offset":[0,-1.45]},"matureTrees":[{"x":31.55,"z":1.95,"height":5.0,"radius":1.42},{"x":32.0,"z":4.85,"height":4.1,"radius":1.28},{"x":32.25,"z":-0.45,"height":5.55,"radius":1.75},{"x":17.78,"z":0.96,"height":4.35,"radius":1.18},{"x":23.7,"z":-2.85,"height":5.2,"radius":1.55},{"x":28.45,"z":-2.65,"height":4.8,"radius":1.41}]}};
+const LAYOUT={"project":"阿佐ヶ谷住宅。四季と天候","phase":"7.11","status":"weather_timing_review","date":"2026-12-24","scope":"四季・自動天候・オリジナル配置・実測復元ではない","coordinate_system":{"unit":"m","origin":"平面図左上","x":"右向き","z":"下向き","y":"上向き","bounds":[32,32]},"buildings":[{"id":"46","x":3,"z":17,"w":10,"d":8,"eave_height":5.5,"ridge_height":6.7,"floors":2,"source":"IMG_0816.JPG / IMG_9757.JPG"},{"id":"45","x":3,"z":5,"w":10,"d":8,"eave_height":5.5,"ridge_height":6.7,"floors":2,"source":"IMG_0816.JPG / IMG_9757.JPG"},{"id":"21","x":19.55,"z":1.45,"w":10,"d":6,"eave_height":5.5,"ridge_height":6.7,"floors":2,"source":"45・46号棟の形状を参考にした創作配置","bays":4,"transform":{"pivot":[24.55,4.45],"degrees":-16,"offset":[0,-1.45]},"number_reference":"IMG_2117.JPG（13号棟の同方向の妻壁）・IMG_2150.JPG（26号棟の数字形状）；21号棟の実写は未特定。","centeredBays":true}],"trees":[{"id":"主桜","x":22,"z":23,"canopy_d":9,"trunk_d":0.75,"height":5.85},{"id":"桜2","x":17,"z":5,"canopy_d":6,"height":5.0},{"id":"桜3","x":29,"z":17,"canopy_d":6,"height":5.0},{"id":"桜4","x":7,"z":29,"canopy_d":5,"height":5.0},{"id":"桜5","x":2,"z":3,"canopy_d":5,"height":5.0}],"props":[{"id":"滑り台","x":21.5,"z":19,"footprint":[1.65,2.5],"color":"退色した水色","height":1.5},{"id":"ブランコ","x":24,"z":15.5,"footprint":[3.2,1.6],"color":"白い鉄枠・木の座面","height":2.05}],"route":[[16,30],[16,22],[17,16],[18,10.9],[20.882257,9.981415],[28.283972,7.859008],[28.8,9.5],[28,12],[28,20],[24,28],[16,30]],"walkable":"建物・樹幹・遊具枠以外の芝地と小径。ルートは参考のみ。外周の生垣と木で境界を隠す。","spawn":{"x":16,"z":29,"height":1.65,"look_at":[14,10],"fov_deg":65},"lighting":"4.4c：空間内に濃淡のある薄霧がゆっくり漂う。白飛びと全画面のにじみを抑え、輪郭を残す。","audio":{"track":"Sunlight","artist":"Chihei Hatakeyama","source":"Sunlight_.wav（ユーザーのDropbox原音）","bitrate_kbps":{"mobile":64,"desktop":128},"duration_seconds":599.52,"permission":"ユーザーから使用許可あり","ambience":"合成した風・鳥・足音。実地録音ではない。"},"reference_photos":["桜/IMG_0816.JPG","春/IMG_9757.JPG","緑/IMG_2024.JPG"],"review_notes":["45・46号棟を元写真とユーザー確認に基づき2階建てに修正。背景棟も同形式と仮定。","高さは目安：住棟の軒5.5m、棟6.7m、主桜の頂部5.85m。実測ではない。","遊具は中央緑地内に移設。小径を遮らない配置。","左右矢印/A・Dは旋回、上下矢印/W・Sは前進後退。","写真テクスチャ・音楽は未適用。","住棟周囲・外周に常緑樹、低木、生垣、シュロを増設。中央コモンは植栽を入れない。配置は創作。","歩行移動距離に連動した上下動（最大振幅約3cm）、停止時は減衰。操作説明から切替可能。","建物の写真テクスチャを適用。外壁・屋根・木部・ガラス・板戸・コンクリートはアーカイブの部分写真を透視補正し、繰り返し貼付。46は原写真の文字、45は46の4と5号棟の5の合成。裏面や見えない箇所の材質は創作補完。芝生・植栽・音楽は次フェーズ。","棟番号を妻壁左上へ修正（実写比率の目視推定）。芝生と小径に写真素材を貼付し、道の縁を不規則に。コモン・建物・遊具の配置と歩行操作は維持。","桜・常緑樹・低木を実写由来の透過テクスチャを重ねた立体カードへ変更。幹・枝は実写の樹皮に置換。シュロの葉は細い立体葉を用いた近似。植栽位置・衝突・コモン・操作は維持。","写真集の淡い紫の陰影・春の白いハイライトを参考に全体の色調を統一。現行の立体形状から地面の静的な影を生成し、柔らかい光のにじみを後処理で追加。音楽・風・花びら等の動的演出は次段階。","4.4b：色・光の演出強化。前版4.4との切替可能。配置・歩行操作は不変。","4.4c：世界座標上の密度場を時間変化させ、視線に沿って積算。白飛び・光のにじみを弱めた。霧の比較切替あり。","Phase 5：光と霧、建物配置、歩行は4.4cを維持。桜・植栽の微細な揺れと3D花びら、音源・環境音を追加。","スマホ用試作：音源64kbpsステレオ、写真素材WebP可逆圧縮、描画最大720px、描画回数制限、霧・花びらの演算数調整。","5.1：タッチのドラッグ操作のみ、景色を掴んで動かす向きに変更。マウス・方向ボタンは従来どおり。","5.2：タッチの左右ドラッグのみ反転。上下ドラッグは初版と同じ向きに戻した。","5.3：写真集の給水塔のシルエットを参考に、B方向の遠景モデルを追加。歩行範囲・操作・音源は5.2を維持。","5.4：給水塔の幅を1.24倍に変更。位置、高さ、他の空間や操作は維持。","5.5：春の写真を参考にした朽ちた木のベンチを主桜のそばに配置。近づくと座れる。給水塔とコモンの方向を向く。","6.0：5.5の共通空間を維持。端末別レンダリングと写真・音声素材を自動選択。PC側128kbps・高画質PNG、スマホ側64kbps・WebP。素材は外部ファイル化。","6.1：背景住棟を奥へ約1.55m移動し、45・46号棟と同じ幅10m・4面に統一。四周の古い縦格子柵と庭の低木、南側の門2箇所を追加。既存小径は維持。","6.2：庭の植栽を増やし、暫定のパラボラアンテナを設置。木製ベンチの脚を木材に修正。","6.3：背景住棟と庭全体を16度回転し、奥に1.45m移動。ベンチから妻壁がよく見える角度に。既存小径・ベンチ・給水塔は維持。","6.4：給水塔前を21号棟とする。21の数字は13号棟の同方向の妻壁（IMG_2117.JPG）と26号棟の文字（IMG_2150.JPG）を参考にした暫定形状・位置。小径を庭前柵と同じ16度の傾きにして接続。","6.5：21号棟の脇・背後に背のある常緑樹6本を追加し、前庭の両端の若木2本を高くする。建物・番号・柵・道・中央コモンは維持。","6.6：21号棟の窓・手摺・ベランダ・1階板戸の4面を建物幅の中心に揃える。45・46号棟やその他の配置は維持。"],"common":{"description":"コモン（中央緑地）：桜の樹冠は縁から張り出しても、内部は芝生・遊具だけ。","bounds":[18.5,10.5,27.3,21.8]},"texture_sources":{"外壁":"IMG_1849.JPG","赤い屋根":"IMG_1653.JPG","バルコニー・窓・板戸":"IMG_2068.JPG","コンクリート":"IMG_1649.JPG","46の文字":"IMG_9757.JPG","45の文字":"IMG_9757.JPG / IMG_1849.JPG","芝生":"IMG_2123.JPG / IMG_2120.JPG","小径":"IMG_2120.JPG / IMG_2147.JPG","桜の花・枝":"IMG_1219.JPG / IMG_0828.JPG","常緑樹・低木":"IMG_2068.JPG / IMG_2147.JPG","樹皮":"IMG_0741.JPG","シュロ参考":"IMG_0549.JPG"},"variant":"responsive","landmarks":[{"id":"給水塔","x":40,"z":-12,"height":26.0,"direction":"B（右上のマップ外）","source":"写真集 阿佐ヶ谷住宅 PDF 13ページ目（見開き下段右、印刷ページ22付近）","note":"遠景モデル、寸法・位置は演出上の推定。歩行範囲外。","widthScale":1.24}],"bench":{"id":"木のベンチ","x":19.2,"z":22.1,"width":1.85,"depth":0.39,"seatHeight":0.445,"eyeHeight":1.19,"yaw":2.593874012875512,"source":"桜/IMG_0747.JPG, IMG_0750.JPG, IMG_0753.JPG","note":"背もたれなし、三枚の板と風化した木製脚。写真参照の形状・手続き的材質。配置と寸法は演出上の推定。"},"garden":{"building":"21","bounds":[18.65,0.52,30.32,8.65],"frontGates":[[20.72,22.12],[26.96,28.36]],"fenceHeight":0.8,"postHeight":0.98,"source":"18510016.jpg（analog/demi/Resized）","note":"手入れが止まった庭、風化した木柵と門柱、背の高い不揃いな低木・若木。実測ではない。","antenna":{"x":24.9,"z":7.98,"height":2.22,"diameter":0.88,"note":"依頼者の記憶による仮の形状と配置。"},"transform":{"pivot":[24.55,4.45],"degrees":-16,"offset":[0,-1.45]},"matureTrees":[{"x":31.55,"z":1.95,"height":5.0,"radius":1.42},{"x":32.0,"z":4.85,"height":4.1,"radius":1.28},{"x":32.25,"z":-0.45,"height":5.55,"radius":1.75},{"x":17.78,"z":0.96,"height":4.35,"radius":1.18},{"x":23.7,"z":-2.85,"height":5.2,"radius":1.55},{"x":28.45,"z":-2.65,"height":4.8,"radius":1.41}]}};
 // Select the rendering profile by input/device, not orientation. Resizing preserves the current camera.
 const mobileProfile=!!(window.matchMedia?.('(pointer: coarse)')?.matches||navigator.userAgentData?.mobile||((navigator.maxTouchPoints||0)>0&&Math.min(screen.width,screen.height)<=900));
 const quality=mobileProfile?{max:720,dpr:1.15,frame:27,mistSteps:4,glowSteps:6,mainPetals:96,otherPetals:42}:{max:1600,dpr:1.7,frame:0,mistSteps:6,glowSteps:12,mainPetals:150,otherPetals:72};
 const cvs=document.getElementById('scene'),gl=cvs.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:false,powerPreference:"low-power"});
 if(!gl){showMobileError('この環境ではWebGLが利用できません。ブラウザのプレビューではなくSafariまたはChromeで開き直してください。');throw Error('WebGL unavailable')}
 cvs.addEventListener('webglcontextlost',e=>{e.preventDefault();showMobileError('3D描画が中断されました。ページを再読み込みしてください。')});
-const vs=`attribute vec3 p,n,c,t; uniform vec3 eye,rt,up,fw; uniform float aspect,scale,lifeTime; varying mediump vec3 vc; varying mediump float dist,mat,lit; varying mediump vec2 uv; varying mediump vec3 world;
+const vs=`attribute vec3 p,n,c,t; uniform vec3 eye,rt,up,fw; uniform float aspect,scale,lifeTime;uniform mediump float summer; varying mediump vec3 vc; varying mediump float dist,mat,lit,snowUp; varying mediump vec2 uv; varying mediump vec3 world;
 void main(){vec3 pLive=p;
  if((t.z>12.5&&t.z<17.5)||t.z>18.5){
   float leafHeight=clamp((p.y+.3)/5.,.08,1.);
-  float gust=.60+.40*sin(lifeTime*.38+p.z*.31);
+  float gust=(.60+.40*sin(lifeTime*.38+p.z*.31))*(1.+summer*.35);
   pLive.x+=leafHeight*gust*(.047*sin(lifeTime*1.02+p.x*.83+p.z*.29)+.018*sin(lifeTime*2.2+p.y*1.7));
   pLive.z+=leafHeight*gust*.032*sin(lifeTime*.76+p.z*.80+p.y);
  }
- vec3 d=pLive-eye;float z=dot(d,fw);float x=dot(d,rt);float y=dot(d,up);gl_Position=vec4(x*scale/aspect,y*scale,1.002002*z-.2002002,z);float s=max(0.,dot(normalize(n),normalize(vec3(-.56,.82,.33))));vc=c*(.70+.34*s);lit=.83+.22*s;dist=length(d);uv=t.xy;mat=t.z;world=pLive;}`;
+ vec3 d=pLive-eye;float z=dot(d,fw);float x=dot(d,rt);float y=dot(d,up);gl_Position=vec4(x*scale/aspect,y*scale,1.002002*z-.2002002,z);float s=max(0.,dot(normalize(n),normalize(vec3(-.56,.82,.33))));vc=c*(.70+.34*s);lit=.83+.22*s;dist=length(d);uv=t.xy;mat=t.z;world=pLive;snowUp=normalize(n).y;}`;
 const fs=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D atlas,shadowTex;uniform float texReady,shadowReady,dream,mistTime;uniform vec3 mistEye;varying mediump vec3 vc;varying mediump float dist,mat,lit;varying mediump vec2 uv;varying mediump vec3 world;
+uniform sampler2D atlas,shadowTex;uniform float texReady,shadowReady,dream,mistTime,winter;uniform mediump float summer,autumn;uniform float dryWeeds,rainWet;uniform vec3 mistEye;varying mediump vec3 vc;varying mediump float dist,mat,lit,snowUp;varying mediump vec2 uv;varying mediump vec3 world;
 vec2 mirrorUV(vec2 v){return 1.-abs(mod(v,2.)-1.);}
 vec4 patch(float k,vec2 v){vec2 cell=vec2(mod(k,4.),floor(k/4.));return texture2D(atlas,(cell*256.+2.+v*252.)/vec2(1024.,2048.));}
 float wave(vec2 p){return .5+.25*sin(p.x*1.83+p.y*.91)+.25*sin(p.y*1.54-p.x*.62);}
+// Random continuous spatial field: independent amplitudes and rotated scales.
+// No repeating sine lattice in summer foliage, grass or dappled sunlight.
+float randomCell(vec2 p){
+ vec3 q=fract(vec3(p.xyx)*vec3(.1031,.11369,.13787));
+ q+=dot(q,q.yzx+19.19);
+ return fract((q.x+q.y)*q.z);
+}
+float softNoise(vec2 p){
+ vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(randomCell(i),randomCell(i+vec2(1.,0.)),f.x),
+            mix(randomCell(i+vec2(0.,1.)),randomCell(i+vec2(1.,1.)),f.x),f.y);
+}
+float organic(vec2 p){
+ vec2 q=mat2(.788,.615,-.615,.788)*p+vec2(9.2,17.3);
+ vec2 warp=vec2(softNoise(p*.48+vec2(6.2,1.7)),softNoise(q*.37))*1.25;
+ return .57*softNoise(q+warp)+.28*softNoise(p*2.19-warp+vec2(18.,3.))+.15*softNoise(q*4.31+warp);
+}
+// Ground leaf carpet: non-repeating overlapping leaf-shaped marks with varied angle,
+// scale and pigment. Render the close leaves as actual geometry as well.
+vec2 litterMark(vec2 p){
+ vec2 cell=floor(p);float k=randomCell(cell+vec2(2.4,7.9));
+ vec2 jitter=vec2(randomCell(cell+vec2(15.3,2.7)),randomCell(cell-vec2(3.9,10.2)))-.5;
+ vec2 q=fract(p)-.5-jitter*.38;
+ float a=k*6.283;float co=cos(a),si=sin(a);q=mat2(co,-si,si,co)*q;
+ float form=abs(q.x)/(.43+.10*k)+pow(abs(q.y)/(.23+.11*k),1.55);
+ float leaf=1.-smoothstep(.78,1.02,form);
+ return vec2(leaf,k);
+}
 // Spatial mist: two slow-moving, overlapping density fields, sampled along the view ray.
 float mistDensity(vec3 p){
  vec2 a=p.xz+vec2(-mistTime*.38,mistTime*.12);
@@ -62,15 +91,24 @@ float movingMist(vec3 p,float d){
  }
  return 1.-exp(-len*total/${quality.mistSteps}.);
 }
-void main(){vec3 color=vc;float alpha=1.;if(mat>0.5){bool decal=mat>6.5&&mat<8.5;if(texReady>0.5){if(mat>12.5&&mat<17.5){vec4 leafSample=patch(floor(mat+.5)-1.,clamp(uv,0.,1.));if(leafSample.a<.35)discard;color=leafSample.rgb*(mat<15.5?(.94+.09*lit):(.67+.18*lit));}
- else if(mat>19.5){vec4 leafSample=patch(floor(mat+.5)-1.,clamp(uv,0.,1.));if(leafSample.a<.34)discard;color=leafSample.rgb*(.96+.07*lit);}
+void main(){
+ if(winter>.5&&((mat>12.5&&mat<15.5)||mat>19.5))discard;
+ bool autumnCherry=(mat>12.5&&mat<15.5)||mat>19.5;
+ if(autumn>.5&&autumnCherry){
+  float thinning=organic(world.xz*.77+vec2(world.y*.53,-world.y*.39));
+  if(thinning<(mat>19.5?.40:.36))discard;
+ }vec3 color=vc;float alpha=1.;if(mat>0.5){bool decal=mat>6.5&&mat<8.5;if(texReady>0.5){if(mat>12.5&&mat<17.5){float tile=floor(mat+.5)-1.;
+ if((summer>.5||autumn>.5)&&mat<15.5)tile=mat<13.5?15.:16.;
+ vec4 leafSample=patch(tile,clamp(uv,0.,1.));if(leafSample.a<.35)discard;
+ color=leafSample.rgb*(mat<15.5?(.94+.09*lit):(.67+.18*lit));}
+ else if(mat>19.5){vec4 leafSample=patch((summer>.5||autumn>.5)?16.:floor(mat+.5)-1.,clamp(uv,0.,1.));if(leafSample.a<.34)discard;color=leafSample.rgb*(.96+.07*lit);}
  else if(mat>18.5){vec4 leafSample=patch(18.,clamp(uv,0.,1.));if(leafSample.a<.33)discard;color=leafSample.rgb;}
  else if(mat>17.5){color=patch(17.,mirrorUV(uv)).rgb*lit;}
  else if(mat>8.5){
- vec2 p=uv;float blend=wave(p*.7);
+ vec2 p=uv;float blend=summer>.5?organic(p*.55):wave(p*.7);
  if(mat<10.5){vec3 a=patch(8.,mirrorUV(p/1.25)).rgb;vec3 b=patch(9.,mirrorUV(vec2(p.y,-p.x)/.81+vec2(.37,.73))).rgb;
-  color=mix(a,b,.20+.55*blend)*(.89+.16*wave(p*.43));}
- else{vec3 a=patch(10.,mirrorUV(p/.85)).rgb;vec3 b=patch(11.,mirrorUV(vec2(-p.y,p.x)/1.29+vec2(.17,.5))).rgb;color=mix(a,b,.17+.2*blend)*(.94+.09*wave(p*.50));}
+  color=mix(a,b,.20+.55*blend)*(.89+.16*(summer>.5?softNoise(p*.63+vec2(7.1,19.)):wave(p*.43)));}
+ else{vec3 a=patch(10.,mirrorUV(p/.85)).rgb;vec3 b=patch(11.,mirrorUV(vec2(-p.y,p.x)/1.29+vec2(.17,.5))).rgb;color=mix(a,b,.17+.2*blend)*(.94+.09*(summer>.5?softNoise(p*.69+vec2(17.1,4.)):wave(p*.50)));}
  color*=lit;
  }else{vec4 sampleColor=patch(floor(mat+.5)-1.,decal?clamp(uv,0.,1.):mirrorUV(uv));if(decal){if(sampleColor.a<.08)discard;alpha=sampleColor.a;}color=sampleColor.rgb*lit;}}else if(decal)discard;}// Baked shadows are projected from the existing 3D scene; sky light remains diffuse and violet.
 // Weathered bench: local UVs, fine grain and uneven oxidation.
@@ -100,7 +138,95 @@ void main(){vec3 color=vc;float alpha=1.;if(mat>0.5){bool decal=mat>6.5&&mat<8.5
   float inY=step(.52,p.y)*step(p.y,8.65),inX=step(18.65,p.x)*step(p.x,30.32);
   color*=1.-.14*(1.-smoothstep(.035,.25,dd))*max(inX,inY);
  }
- float shade=1.;
+ if(winter>.5){
+ float grain=wave(world.xz*4.7+world.y*.31);
+ float drift=wave(world.xz*.51+vec2(world.y*.19));
+ float speck=wave(world.xz*16.3);
+ vec3 snow=mix(vec3(.73,.79,.83),vec3(.96,.97,.97),.40+.42*drift+.12*grain);
+ if(mat>8.5&&mat<12.5){
+  float path=step(10.5,mat);
+  float worn=path*smoothstep(.62,.95,drift)*.32;
+  float fringe=(1.-path)*smoothstep(.83,.99,grain*.55+drift*.45)*.17;
+  vec3 base=mix(vec3(.62,.65,.65),color,.26);
+  color=mix(snow-vec3(.055,.048,.044)*path,base,worn+fringe+.035*speck);
+ }else if(mat>15.5&&mat<17.5){
+  // Foliage cards use v=0 at the upper edge, v=1 at the lower edge.
+  float top=1.-uv.y;
+  float cap=smoothstep(.45,.78,top*.68+drift*.22+grain*.10);
+  cap*=smoothstep(.08,.45,top)*smoothstep(.10,.48,world.y);
+  float lum0=dot(color,vec3(.299,.587,.114));
+  color=mix(mix(color*.76,vec3(lum0*.85),.25),snow,cap*.94);
+ }else if(mat<.5&&uv.x< -9.5){
+  // Small snow rests on upward-facing playground surfaces only.
+  float upward=smoothstep(.30,.79,snowUp);
+  float seat=step(-11.5,uv.x)*(1.-step(-10.5,uv.x));
+  float slideSnow=1.-step(-11.5,uv.x);
+  float beam=1.-max(seat,slideSnow);
+  float variation=wave(world.xz*2.9+world.y*.6);
+  float powder=smoothstep(.30,.68,drift*.40+grain*.25+variation*.35);
+  float cap=upward*(beam*(.42+.52*powder)+seat*(.34+.64*powder)+slideSnow*(.13+.78*powder));
+  color=mix(color,mix(snow,vec3(.98,.99,1.),.30),cap);
+ }else if(mat>18.5&&mat<19.5){color=mix(color,snow,.16);}
+ else if(mat<6.5||mat>17.5){
+  float upward=smoothstep(.28,.76,snowUp);
+  float roof=step(1.5,mat)*(1.-step(2.5,mat));
+  float cap=upward*smoothstep(.25,.55,drift*.68+grain*.32);
+  if(world.y>.06)color=mix(color,snow,mix(cap*.87,upward*.99,roof));
+  color=mix(color,color*vec3(.91,.96,1.02),.38);
+ }
+}
+if(summer>.5){
+ float patchy=organic(world.xz*.68+vec2(world.y*.28,-world.y*.19));
+ float fine=softNoise(world.xz*3.3+vec2(world.y*1.12,-world.y*.62));
+ if((mat>12.5&&mat<17.5)||mat>19.5){
+  // Sunlit lime tips against deep humid forest-green inner foliage.
+  float sun=smoothstep(.29,.83,patchy*.58+fine*.42);
+  float l=dot(color,vec3(.299,.587,.114));
+  color=mix(color*vec3(.46,.64,.48),color*vec3(.84,.99,.69),sun);
+  color=mix(color,vec3(l*.43,l*.74,l*.34),.26);
+ }else if(mat>8.5&&mat<10.5){
+  // Grass is lighter than the foliage, with a subdued, irregular olive-green base.
+  color*=mix(vec3(.62,.78,.48),vec3(.86,.96,.69),patchy);
+ }else if(mat>10.5&&mat<12.5){
+  float moss=smoothstep(.48,.90,patchy*.66+fine*.34);
+  color=mix(color,color*vec3(.64,.82,.54),moss*.42);
+ }else if(mat>.5&&mat<3.5){
+  color*=mix(vec3(.83,.91,.79),vec3(1.03,1.03,.91),patchy);
+ }
+}
+if(autumn>.5){
+ float pat=organic(world.xz*.53+vec2(world.y*.24,-world.y*.21));
+ float g=dot(color,vec3(.299,.587,.114));
+ if(dryWeeds>.5){
+  // These are the exact summer grass meshes, standing dry through autumn.
+  color=mix(vec3(.30,.23,.13),vec3(.68,.53,.27),clamp(g*.78+pat*.27,0.,1.));
+  color=mix(color,vec3(g*.86,g*.89,g*.45),.12*smoothstep(.2,.7,pat));
+ }else if(autumnCherry){
+  vec3 gold=mix(vec3(.39,.20,.075),vec3(.83,.58,.23),smoothstep(.18,.88,pat));
+  vec3 rust=mix(vec3(.51,.19,.075),vec3(.75,.38,.16),smoothstep(.2,.75,pat));
+  vec3 tone=mix(rust,gold,smoothstep(.27,.66,pat));
+  tone=mix(tone,vec3(.85,.67,.30),smoothstep(.66,.88,pat)*.32);
+  color=tone*(.55+.88*g);
+ }else if(mat>15.5&&mat<17.5){
+  // Evergreen hedges retain muted green; broadleaf tips yellow in patches.
+  color=mix(color*vec3(.80,.84,.59),vec3(g*1.30,g*.96,g*.43),smoothstep(.48,.88,pat)*.48);
+ }else if(mat>8.5&&mat<12.5){
+  float path=step(10.5,mat);
+  vec3 bare=mix(color*vec3(.96,.86,.61),color*vec3(1.04,.94,.80),path);
+  float density=smoothstep(.20,.78,pat);
+  vec2 l1=litterMark(world.xz*8.5+vec2(4.2,7.3));
+  vec2 l2=litterMark(mat2(.76,.65,-.65,.76)*world.xz*10.8+vec2(18.4,2.6));
+  float coverage=max(l1.x,l2.x*.80);
+  float grain=softNoise(world.xz*16.8);
+  vec3 bed=mix(vec3(.32,.22,.12),vec3(.65,.45,.23),.3+.55*grain);
+  float kind=mix(l2.y,l1.y,l1.x);
+  vec3 leafTone=mix(vec3(.39,.22,.10),vec3(.77,.53,.27),kind);
+  leafTone=mix(leafTone,vec3(.53,.24,.12),smoothstep(.70,.95,kind)*.56);
+  color=mix(bare,bed,.18+.42*density);
+  color=mix(color,leafTone,coverage*(.38+.60*density));
+ }
+}
+float shade=1.;
 if(shadowReady>.5&&world.y<.23){vec2 q=(world.xz+4.)/40.;shade=texture2D(shadowTex,clamp(q,0.,1.)).r;
  float gardenShadeWeight=smoothstep(17.8,21.0,world.x)*(1.-smoothstep(9.0,11.0,world.z));
  float movedShade=texture2D(shadowTex,clamp((gardenPoint+4.)/40.,0.,1.)).r;
@@ -112,16 +238,51 @@ if(shadowReady>.5&&world.y<.23){vec2 q=(world.xz+4.)/40.;shade=texture2D(shadowT
  shade=min(shade,1.-.30*(1.-smoothstep(.28,1.,length((world.xz-vec2(25.936,-4.150))/vec2(1.767,1.457)))));
  shade=min(shade,1.-.30*(1.-smoothstep(.28,1.,length((world.xz-vec2(30.514,-3.850))/vec2(1.607,1.325)))));
 
- color*=mix(mix(vec3(.65,.60,.75),vec3(.49,.43,.67),dream),mix(vec3(1.025,1.015,.99),vec3(1.08,1.045,1.015),dream),shade);}
+ if(winter>.5)color*=mix(vec3(.80,.85,.94),vec3(1.015,1.020,1.025),shade);
+ else if(summer>.5){
+  // Natural asymmetric clusters of light gaps, drifting slowly with the leaves.
+  vec2 pos=world.xz+vec2(.043*sin(mistTime*.49+world.z*.28),.036*cos(mistTime*.38+world.x*.26));
+  float dapple=organic(pos*2.35+vec2(13.2,5.8));
+  float canopy=clamp((1.-shade)*1.60,0.,1.);
+  float gaps=smoothstep(.48,.76,dapple);
+  color*=mix(vec3(1.10,1.07,.91),mix(vec3(.43,.55,.46),vec3(.92,.95,.78),gaps),canopy);
+ }else if(autumn>.5)color*=mix(vec3(.69,.63,.60),vec3(1.08,1.03,.91),shade);else color*=mix(mix(vec3(.65,.60,.75),vec3(.49,.43,.67),dream),mix(vec3(1.025,1.015,.99),vec3(1.08,1.045,1.015),dream),shade);}
 else if(mat<12.5||mat>17.5){float face=max(0.,1.-lit);color*=mix(vec3(1.),mix(vec3(.92,.83,1.02),vec3(.70,.61,.91),dream),clamp(face*2.6,0.,1.));}
 float lum=dot(color,vec3(.299,.587,.114));color=mix(vec3(lum),color,mix(.90,.82,dream));
 color=pow(max(color,vec3(0.)),vec3(mix(.94,.94,dream))) * mix(vec3(1.035,1.012,.995),vec3(1.045,1.016,1.005),dream);
-color+=mix(vec3(.052,.035,.061),vec3(.068,.040,.090),dream)*(1.-smoothstep(.16,.65,lum));
+color+=mix(vec3(.052,.035,.061),vec3(.068,.040,.090),dream)*(1.-smoothstep(.16,.65,lum))*(1.-summer*.53);
 color=mix(color,vec3(1.0,.975,.94),mix(.055,.085,dream)*smoothstep(.45,.90,lum));
 float fog=.38*smoothstep(12.,46.,dist)+.055*smoothstep(4.,18.,dist);if(dream>.5)fog=movingMist(world,dist);if(world.x>36.&&world.z< -4.)fog=min(fog,.41);
-gl_FragColor=vec4(mix(clamp(color,0.,1.),mix(vec3(.965,.941,.925),vec3(.949,.934,.955),dream),fog),alpha);}`;
+if(winter>.5){
+ float l=dot(color,vec3(.299,.587,.114));color=mix(vec3(l),color,.77)*vec3(.956,.985,1.024);
+ fog=max(fog*.72,.24*smoothstep(5.,42.,dist));
+ gl_FragColor=vec4(mix(clamp(color,0.,1.),vec3(.88,.913,.94),fog),alpha);
+ }else if(summer>.5){
+ float l=dot(color,vec3(.299,.587,.114));
+ color=mix(vec3(l),color,1.12)*vec3(.95,1.045,.91);
+ color=pow(max(color,vec3(0.)),vec3(1.08));
+ float haze=.22*smoothstep(6.,39.,dist)+fog*.37;
+ gl_FragColor=vec4(mix(clamp(color,0.,1.),vec3(.83,.89,.79),clamp(haze,0.,.56)),alpha);
+ }else if(autumn>.5){
+ float l=dot(color,vec3(.299,.587,.114));color=mix(vec3(l),color,.91)*vec3(1.035,.984,.89);
+ float haze=.18*smoothstep(7.,39.,dist)+fog*.49;
+ gl_FragColor=vec4(mix(clamp(color,0.,1.),vec3(.91,.86,.76),clamp(haze,0.,.61)),alpha);
+ }else gl_FragColor=vec4(mix(clamp(color,0.,1.),mix(vec3(.965,.941,.925),vec3(.949,.934,.955),dream),fog),alpha);
+ // Rain: retain the seasonal palette, darken exposed wet surfaces and soften distance.
+ if(rainWet>.001){
+  vec3 base=gl_FragColor.rgb;
+  float neutral=dot(base,vec3(.299,.587,.114));
+  float ground=float(mat>8.5&&mat<12.5);
+  vec3 wet=mix(base,vec3(neutral),.18)*mix(vec3(.87,.90,.95),vec3(.68,.76,.83),ground);
+  float sheen=ground*.10*organic(world.xz*3.6+vec2(9.3,1.2));
+  wet+=vec3(.72,.78,.83)*sheen;
+  wet=mix(wet,vec3(.72,.77,.80),.30*smoothstep(4.,32.,dist));
+  gl_FragColor.rgb=mix(base,wet,rainWet*.72);
+ }
+}`;
 function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
 const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+// 7.8: direct season choices; automatic rain/snow. Weather and sound are creative simulations, not archival recordings.
 const data=[],texData=[];let buildingMode=false,groundMode=0;let seed=4837;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
 const rgb=h=>{let c=parseInt(h.replace('#',''),16);return [(c>>16&255)/255,(c>>8&255)/255,(c&255)/255]};
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{let l=Math.hypot(...a)||1;return a.map(v=>v/l)};
@@ -231,9 +392,10 @@ function leafCluster(x,y,z,rx,ry,rz,type){
 }
 const pink=['#ead0d0','#f1ded9','#dcb9c7','#f3e4d9','#e6c8ce'],greens=['#789565','#8aa46c','#698f61','#9bb27b'];
 function shrub(x,z,r){ell(x,r*.55,z,r,r*.67,r*.83,greens[Math.floor(rand()*greens.length)],9,5)}
-function cherry(t){let x=t.x,z=t.z,r=t.canopy_d/2,height=r*.83+2.5,th=t.trunk_d||.45;obstacles.push({x:x-th/2,z:z-th/2,w:th,d:th});rod([x,0,z],[x-.12,height*.34,z+.1],th/2,'#6b5145',th*.39);rod([x-.12,height*.34,z+.1],[x+.18,height*.68,z-.15],th*.39,'#6b5145',th*.19);for(let j=0;j<7;j++){let a=j/7*Math.PI*2+rand()*.4,dx=Math.cos(a)*r*.7,dz=Math.sin(a)*r*.7;let tipY=height*.88+rand()*.6;let base=[x-.07,height*.37,z+.07],joint=[x+dx*.48,height*.64,z+dz*.48];rod(base,joint,th*.25,'#74594e',th*.17);rod(joint,[x+dx,tipY,z+dz],th*.17,'#74594e',.045);rod([x+dx*.7,height*.71,z+dz*.7],[x+dx*1.15,height*.83,z+dz*1.07],.07,'#6c5149',.025)}
+const winterTwigs=[];let twigRng=90321;function twigRand(){twigRng=(twigRng*1664525+1013904223)>>>0;return twigRng/4294967296}
+function cherry(t){let x=t.x,z=t.z,r=t.canopy_d/2,height=r*.83+2.5,th=t.trunk_d||.45;obstacles.push({x:x-th/2,z:z-th/2,w:th,d:th});rod([x,0,z],[x-.12,height*.34,z+.1],th/2,'#6b5145',th*.39);rod([x-.12,height*.34,z+.1],[x+.18,height*.68,z-.15],th*.39,'#6b5145',th*.19);for(let j=0;j<7;j++){let a=j/7*Math.PI*2+rand()*.4,dx=Math.cos(a)*r*.7,dz=Math.sin(a)*r*.7;let tipY=height*.88+rand()*.6;let base=[x-.07,height*.37,z+.07],joint=[x+dx*.48,height*.64,z+dz*.48];rod(base,joint,th*.25,'#74594e',th*.17);rod(joint,[x+dx,tipY,z+dz],th*.17,'#74594e',.045);winterTwigs.push({tree:t,tip:[x+dx,tipY,z+dz],joint,dx,dz});rod([x+dx*.7,height*.71,z+dz*.7],[x+dx*1.15,height*.83,z+dz*1.07],.07,'#6c5149',.025)}
 for(let i=0;i<30;i++){let a=rand()*Math.PI*2,rr=Math.sqrt(rand())*r*.84,yy=height*.78+rand()*r*.55;let s=r*(.22+rand()*.16);rand();leafCluster(x+Math.cos(a)*rr,yy,z+Math.sin(a)*rr,s,s*.65,s*.9,'cherry')}}
-for(const t of LAYOUT.trees){let begin=data.length;cherry(t);let top=0;for(let i=begin+1;i<data.length;i+=9)top=Math.max(top,data[i]);let f=t.height/top;for(let i=begin;i<data.length;i+=9){data[i+1]*=f;let n=norm([data[i+3],data[i+4]/f,data[i+5]]);data[i+3]=n[0];data[i+4]=n[1];data[i+5]=n[2]}}
+for(const t of LAYOUT.trees){let begin=data.length;cherry(t);let top=0;for(let i=begin+1;i<data.length;i+=9)top=Math.max(top,data[i]);let f=t.height/top;for(const twig of winterTwigs)if(twig.tree===t){twig.tip[1]*=f;twig.joint[1]*=f;}for(let i=begin;i<data.length;i+=9){data[i+1]*=f;let n=norm([data[i+3],data[i+4]/f,data[i+5]]);data[i+3]=n[0];data[i+4]=n[1];data[i+5]=n[2]}}
 // Plantings follow private gardens and the boundary, not the shared common.
 const planting=[],leaf=['#485c3c','#546d43','#60794a','#3f583b','#6c8250','#4e6841'];
 function pathDistance(x,z){let best=Infinity;for(let i=0;i<LAYOUT.route.length-1;i++){let a=LAYOUT.route[i],b=LAYOUT.route[i+1],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));best=Math.min(best,Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t))}return best}
@@ -273,15 +435,17 @@ function scaledProp(p,oldW,oldD,oldH,build){
  for(let i=begin;i<data.length;i+=9){data[i]=p.x+data[i]*fx;data[i+1]*=fy;data[i+2]=p.z+data[i+2]*fz;let n=norm([data[i+3]/fx,data[i+4]/fy,data[i+5]/fz]);data[i+3]=n[0];data[i+4]=n[1];data[i+5]=n[2]}
  obstacle(p.x-w/2,p.z-d/2,w,d);
 }
+// UV marker on otherwise untextured playground geometry; spring rendering is unchanged.
+function snowSurface(code,build){const start=data.length/9;build();for(let i=start;i<data.length/9;i++)texData[i*3]=code;}
 scaledProp(swing,4,2,2.35,()=>{
  for(const x of [-1.9,1.9]){rod([x,0,-1],[x,2.35,0],.055,'#e8e4d2');rod([x,0,1],[x,2.35,0],.055,'#e8e4d2')}
- rod([-2,2.35,0],[2,2.35,0],.065,'#dfddcb');
- for(const x of [-.95,.95]){for(const off of [-.32,.32])rod([x+off,2.3,0],[x+off,.56,0],.018,'#837c6e');box(x-.39,.48,-.18,.78,.08,.36,'#7d5545')}
+ snowSurface(-10,()=>rod([-2,2.35,0],[2,2.35,0],.065,'#dfddcb'));
+ for(const x of [-.95,.95]){for(const off of [-.32,.32])rod([x+off,2.3,0],[x+off,.56,0],.018,'#837c6e');snowSurface(-11,()=>box(x-.39,.48,-.18,.78,.08,.36,'#7d5545'))}
 });
 scaledProp(slide,2,3,1.85,()=>{
- for(const dx of [-.48,.48]){rod([dx,0,-1.15],[dx,1.85,-.35],.045,'#9eb4b9');rod([dx,0,-.35],[dx,1.85,-.35],.045,'#a7bfc4');rod([dx,1.85,-.35],[dx,.16,1.45],.06,'#93b4c2')}
- for(let i=1;i<=6;i++){let f=i/7,y=1.85*f,z=-1.15+.8*f;rod([-.48,y,z],[.48,y,z],.035,'#b3c6c9')}
- quad([-.43,1.85,-.35],[.43,1.85,-.35],[.43,.15,1.45],[-.43,.15,1.45],'#9ebdcc',norm([0,.9,.8]));
+ for(const dx of [-.48,.48]){rod([dx,0,-1.15],[dx,1.85,-.35],.045,'#9eb4b9');rod([dx,0,-.35],[dx,1.85,-.35],.045,'#a7bfc4');snowSurface(-10,()=>rod([dx,1.85,-.35],[dx,.16,1.45],.06,'#93b4c2'))}
+ for(let i=1;i<=6;i++){let f=i/7,y=1.85*f,z=-1.15+.8*f;snowSurface(-10,()=>rod([-.48,y,z],[.48,y,z],.035,'#b3c6c9'))}
+ snowSurface(-12,()=>quad([-.43,1.85,-.35],[.43,1.85,-.35],[.43,.15,1.45],[-.43,.15,1.45],'#9ebdcc',norm([0,.9,.8])));
 });
 // scattered low grass geometry; lightweight procedural placeholder.
 for(let i=0;i<1300;i++){let x=rand()*31+.5,z=rand()*31+.5;if(touchesBuilding(x,z))continue;let onPath=LAYOUT.route.some((a,j)=>{if(j===LAYOUT.route.length-1)return false;let b=LAYOUT.route[j+1],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<.8});if(onPath)continue;const h=.045+rand()*.10;tri([x-.012,.018,z],[x+.012,.018,z],[x+.022,h,z+.025],greens[Math.floor(rand()*greens.length)],[0,1,0])}
@@ -486,6 +650,153 @@ for(let i=0;i<3;i++){
 }
 const benchCorners=[benchPoint(-.94,0,-.20),benchPoint(.94,0,-.20),benchPoint(-.94,0,.20),benchPoint(.94,0,.20)];
 const bx=benchCorners.map(p=>p[0]),bz=benchCorners.map(p=>p[2]);obstacle(Math.min(...bx),Math.min(...bz),Math.max(...bx)-Math.min(...bx),Math.max(...bz)-Math.min(...bz));
+// Additional dormant-tree twigs; omitted entirely from the spring draw call.
+const springVertexCount=data.length/9;
+for(const twig of winterTwigs){
+ const {tip,joint,dx,dz}=twig;
+ let a0=Math.atan2(dz,dx);
+ for(let j=0;j<6;j++){
+  const k=.32+j*.13,b=joint.map((q,i)=>q+(tip[i]-q)*k),a=a0+(j%2?1:-1)*(.40+twigRand()*.71);
+  const len=.37+twigRand()*.64,e=[b[0]+Math.cos(a)*len,b[1]+.35+twigRand()*.60,b[2]+Math.sin(a)*len];
+  rod(b,e,.036,'#74594e',.014,5);
+  for(let i=0;i<3;i++){let t=.40+i*.23,c=b.map((v,k)=>v+(e[k]-v)*t),ang=a+(i%2?1:-1)*(.39+twigRand()*.6),l=.22+twigRand()*.28;
+   rod(c,[c[0]+Math.cos(ang)*l,c[1]+.18+twigRand()*.30,c[2]+Math.sin(ang)*l],.015,'#6c5149',.005,4);}
+ }
+}
+// Summer-only growth, kept out of the spring/winter buffers' draw ranges.
+const winterVertexCount=data.length/9;
+let summerSeed=61573;function srnd(){summerSeed=(summerSeed*1664525+1013904223)>>>0;return summerSeed/4294967296}
+for(const p of planting){
+ if(p.type==='palm')continue;
+ const tree=p.type==='tree'||p.type==='gardenSapling';
+ const h=p.h||(tree?3.1:Math.max(.95,p.r*1.55));
+ // Multiple uneven leaf masses in the upper and outer parts of existing gardens.
+ // Core geometry, obstacles and public route do not change.
+ const n=tree?7:6;
+ for(let j=0;j<n;j++){
+  const a=srnd()*Math.PI*2,off=p.r*(.22+.49*srnd()),rr=p.r*(.62+.28*srnd());
+  let x=p.x+Math.cos(a)*off,z=p.z+Math.sin(a)*off;
+  if(pathDistance(x,z)<.90+rr*.48||inCommon(x,z,rr*.63))continue;
+  if(touchesBuilding(x,z,.12))continue;
+  const y=tree?h*(.57+.42*srnd()):h*(.56+.60*srnd());
+  leafCluster(x,y,z,rr,Math.min(rr*.98,h*.39),rr*.88,'green');
+ }
+}
+for(const t of LAYOUT.trees){
+ const r=t.canopy_d*.5;
+ // Green foliage fills the inner crown too, unlike the open spring flowers.
+ for(let i=0;i<25;i++){
+  const a=srnd()*6.283,rr=r*.68*Math.sqrt(srnd()),y=t.height*(.60+.26*srnd()),k=r*(.20+.12*srnd());
+  leafCluster(t.x+Math.cos(a)*rr,y,t.z+Math.sin(a)*rr,k,k*.64,k*.88,'green');
+ }
+}
+const dryWeedBegin=data.length/9;
+// Tall volunteer grasses and ground cover along private gardens and edges, never the shared common.
+for(let i=0;i<1450;i++){
+ const x=.45+srnd()*31,z=.45+srnd()*31;
+ if(inCommon(x,z,.27)||pathDistance(x,z)<1.08||touchesBuilding(x,z,.18))continue;
+ if(!planting.some(p=>Math.hypot(x-p.x,z-p.z)<p.r+1.0))continue;
+ const h=.18+srnd()*.45;
+ for(let j=0;j<4;j++){
+  const a=srnd()*6.283,w=.023+srnd()*.025;
+  tri([x-Math.cos(a)*w,.022,z-Math.sin(a)*w],[x+Math.cos(a)*w,.022,z+Math.sin(a)*w],[x+Math.sin(a)*h*.38,h,z-Math.cos(a)*h*.38],['#4f7738','#597c39','#658b42','#426832'][j],[0,1,0]);
+ }
+}
+// Unmown summer vegetation in irregular patches. Keep the common's core and
+// the 1.3-m walking path open; don't add new collision obstacles.
+const summerWeedPatches=[];
+const weedPalette=['#41672e','#4c7132','#58773a','#638144','#71883e','#59763d'];
+function weedOK(x,z,r=.15,common=false){
+ if(x<.15||x>32.5||z<.05||z>32.5||(!common&&inCommon(x,z,r))||(common&&!inCommon(x,z,0))||pathDistance(x,z)<.77+r||touchesBuilding(x,z,r))return false;
+ const [gx,gz]=gardenLocal(x,z);
+ if(gz>7.1&&gz<8.85&&garden.frontGates.some(([a,b])=>gx>a-r-.2&&gx<b+r+.2))return false;
+ if(Math.hypot(x-19.2,z-22.1)<1.15+r)return false;
+ return true;
+}
+function bentBlade(x,z,h,a,w,col){
+ const u=[Math.cos(a),0,Math.sin(a)],v=[-u[2],0,u[0]],lean=h*(.22+.24*srnd());
+ const b=[x,.018,z],m=[x+u[0]*lean*.32,h*.57,z+u[2]*lean*.32],t=[x+u[0]*lean,h*.93,z+u[2]*lean];
+ const L=(p,k)=>[p[0]-v[0]*w*k,p[1],p[2]-v[2]*w*k],R=(p,k)=>[p[0]+v[0]*w*k,p[1],p[2]+v[2]*w*k];
+ quad(L(b,.64),R(b,.64),R(m,.78),L(m,.78),col,[0,1,0]);
+ tri(L(m,.78),R(m,.78),t,col,[0,1,0]);
+}
+function tallWeed(x,z,h){
+ const a=srnd()*Math.PI*2,dx=Math.cos(a),dz=Math.sin(a),col=weedPalette[Math.floor(srnd()*weedPalette.length)];
+ const stem=[x+dx*h*.16,h,z+dz*h*.16];
+ rod([x,.02,z],stem,.009,col,.004,4);
+ for(let j=0;j<5;j++){
+  const y=h*(.21+j*.145),bx=x+dx*y*.16,bz=z+dz*y*.16,ang=a+j*2.399;
+  const l=h*(.20+.09*srnd())*(1-j*.075),w=l*.26,ux=Math.cos(ang),uz=Math.sin(ang);
+  const b=[bx,y,bz],m=[bx+ux*l*.48,y+l*.16,bz+uz*l*.48],t=[bx+ux*l,y-l*.07,bz+uz*l];
+  const lft=[m[0]-uz*w,m[1],m[2]+ux*w],rgt=[m[0]+uz*w,m[1],m[2]-ux*w];
+  tri(b,lft,t,col,[0,1,0]);tri(b,t,rgt,col,[0,1,0]);
+ }
+}
+function weedPatch(x,z,rad,common=false,heightScale=1){
+ if(!weedOK(x,z,rad*.65,common))return;
+ let count=0,tallest=0;
+ for(let i=0;i<13;i++){
+  const a=srnd()*6.283,d=rad*Math.sqrt(srnd()),xx=x+Math.cos(a)*d,zz=z+Math.sin(a)*d;
+  if(!weedOK(xx,zz,.18,common))continue;
+  const h=(.38+srnd()*.65)*heightScale;tallest=Math.max(tallest,h);
+  for(let j=0;j<6;j++){const a=srnd()*6.283,w=.018+srnd()*.023;const c=weedPalette[Math.floor(srnd()*weedPalette.length)];
+   bentBlade(xx+(srnd()-.5)*.12,zz+(srnd()-.5)*.12,h*(.55+srnd()*.45),a,w,c);
+  }
+  if(i%4===0)tallWeed(xx,zz,h*.95);
+  count++;
+ }
+ if(count)summerWeedPatches.push({x,z,rad,count,tallest});
+}
+// Broken clusters on both sides of the walk, with long clear intervals.
+for(let j=0;j<LAYOUT.route.length-1;j++){
+ const a=LAYOUT.route[j],b=LAYOUT.route[j+1],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
+ for(let t=.9+srnd();t<len-.6;t+=1.65+srnd()*3.1){
+  const side=srnd()<.5?-1:1,off=1.19+srnd()*.44;
+  weedPatch(a[0]+dx*t/len-dz/len*off*side,a[1]+dz*t/len+dx/len*off*side,.38+srnd()*.38);
+ }
+}
+// Larger, irregular weed islands under garden vegetation.
+for(let i=0;i<120;i++){
+ const p=planting[Math.floor(srnd()*planting.length)];if(!p||p.type==='palm')continue;
+ const a=srnd()*6.283,d=p.r*(.67+.72*srnd());
+ weedPatch(p.x+Math.cos(a)*d,p.z+Math.sin(a)*d,.32+srnd()*.46);
+}
+// Summer common: mowing around the abandoned play equipment has stopped.
+// The open lawn remains readable, with grass concentrated at footings and edges.
+const commonWeedBegin=summerWeedPatches.length;
+summerSeed=526491;
+for(const [x,z,r,scale] of [
+ [22.45,14.68,.44,.83],[25.55,14.62,.54,.86],
+ [22.38,16.33,.40,.79],[25.58,16.40,.59,.82],
+ [23.05,13.94,.48,.65],[24.63,13.89,.41,.62],
+ [26.15,15.32,.38,.70],[21.67,16.82,.37,.65],
+ [20.77,18.04,.31,.69],[22.43,18.15,.38,.72],
+ [20.62,20.08,.38,.75],[22.63,20.43,.45,.70],
+ [19.18,11.21,.43,.70],[25.84,11.40,.52,.78],
+ [26.72,17.94,.38,.72],[26.33,21.12,.59,.73],
+ [23.87,21.31,.41,.65]
+])weedPatch(x,z,r,true,scale);
+const summerVertexCount=data.length/9;
+// Fallen sakura leaves: irregular mesh, folds and distinct dried hues,
+// scattered over paths, grass and windblown piles underneath the trees.
+let autumnSeed=81243;function arnd(){autumnSeed=(autumnSeed*1664525+1013904223)>>>0;return autumnSeed/4294967296}
+const leafLitterColors=['#88512b','#a26330','#b67e3e','#c19148','#986439','#704429','#b67a49','#9e4e2c','#d0a157'];
+let fallenCount=0;
+const leavesToTry=mobileProfile?5800:9800;
+for(let i=0;i<leavesToTry;i++){
+ let x,z;
+ if(i%3!==0){
+  const tree=LAYOUT.trees[Math.floor(arnd()*LAYOUT.trees.length)],a=arnd()*6.283,r=tree.canopy_d*.65*Math.sqrt(arnd());
+  x=tree.x+Math.cos(a)*r+.18;z=tree.z+Math.sin(a)*r+.30;
+ }else{x=-.6+arnd()*33;z=-.6+arnd()*33;}
+ if(x<-.8||x>33||z<-.8||z>33||touchesBuilding(x,z,.08))continue;
+ const a=arnd()*6.283,dx=Math.cos(a),dz=Math.sin(a),l=.065+arnd()*.085,w=l*(.30+arnd()*.18),y=.027+arnd()*.009;
+ const c=leafLitterColors[Math.floor(arnd()*leafLitterColors.length)];
+ const p=[x-dx*l*.47,y,z-dz*l*.47],q=[x+dx*l*.53,y+.008,z+dz*l*.53];
+ const lt=[x-dz*w,y+.011,z+dx*w],rt=[x+dz*w,y+.002,z-dx*w],m=[x,y+.012,z];
+ tri(p,lt,m,c,[0,1,0]);tri(lt,q,m,c,[0,1,0]);tri(q,rt,m,c,[0,1,0]);tri(rt,p,m,c,[0,1,0]);
+ fallenCount++;
+}
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);const stride=9*4;for(const [i,name] of ['p','n','c'].entries()){let a=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,stride,i*12)}
 const texBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,texBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(texData),gl.STATIC_DRAW);const ta=gl.getAttribLocation(prog,'t');gl.enableVertexAttribArray(ta);gl.vertexAttribPointer(ta,3,gl.FLOAT,false,12,0);
 const atlasTex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlasTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);let texReady=0;
@@ -494,10 +805,10 @@ const bakedShadow=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTextur
 for(const [key,value] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,key,value);
 let shadowReady=0;const shadowImage=new Image();shadowImage.onload=()=>{gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,bakedShadow);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,shadowImage);shadowReady=1;gl.activeTexture(gl.TEXTURE0)};shadowImage.src="assets/shadow.png";gl.activeTexture(gl.TEXTURE0);
 gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-const U={};for(const n of ['eye','rt','up','fw','aspect','scale','texReady','atlas','shadowTex','shadowReady','dream','mistTime','mistEye','lifeTime'])U[n]=gl.getUniformLocation(prog,n);
+const U={};for(const n of ['eye','rt','up','fw','aspect','scale','texReady','atlas','shadowTex','shadowReady','dream','mistTime','mistEye','lifeTime','winter','summer','autumn','dryWeeds','rainWet'])U[n]=gl.getUniformLocation(prog,n);
 gl.enable(gl.DEPTH_TEST);gl.clearColor(.965,.953,.928,1);
 const postVS=`attribute vec2 q;varying mediump vec2 st;void main(){st=q*.5+.5;gl_Position=vec4(q,0.,1.);}`;
-const postFS=`precision mediump float;uniform sampler2D picture;uniform vec2 pixel;uniform float dream;varying mediump vec2 st;
+const postFS=`precision mediump float;uniform sampler2D picture;uniform vec2 pixel;uniform float dream,winter,summer,autumn,rainWet;varying mediump vec2 st;
 vec3 bloom(vec2 d){vec3 c=texture2D(picture,st+pixel*d).rgb;return c*smoothstep(mix(.55,.42,dream),mix(.91,.82,dream),dot(c,vec3(.299,.587,.114)));}
 void main(){vec3 c=texture2D(picture,st).rgb;vec3 glow=(bloom(vec2(-8.,0.))+bloom(vec2(8.,0.))+bloom(vec2(0.,-8.))+bloom(vec2(0.,8.))+bloom(vec2(-5.,-5.))+bloom(vec2(5.,5.))+bloom(vec2(-5.,5.))+bloom(vec2(5.,-5.)))*.125;
 vec3 soft=(texture2D(picture,st+pixel*vec2(1.5,0.)).rgb+texture2D(picture,st-pixel*vec2(1.5,0.)).rgb+texture2D(picture,st+pixel*vec2(0.,1.5)).rgb+texture2D(picture,st-pixel*vec2(0.,1.5)).rgb)*.25;
@@ -507,13 +818,38 @@ vec3 wide=vec3(0.);
 for(int i=0;i<${quality.glowSteps};i++){float a=float(i)*${mobileProfile?"1.04719755":".523598776"};vec2 d=vec2(cos(a),sin(a));wide+=bloom(d*rr)*${mobileProfile?".11":".055"}+bloom(d*rr*.48)*${mobileProfile?".0566667":".0283333"};}
 vec3 halo=glow*.42+wide*.58;
 c=mix(c,soft,.09);
-c=1.-(1.-c)*(1.-halo*vec3(.28,.235,.26));
-c+=halo*vec3(.025,.018,.022);
+c=1.-(1.-c)*(1.-halo*mix(vec3(.28,.235,.26),vec3(.20,.23,.14),summer));
+c+=halo*mix(vec3(.025,.018,.022),vec3(.020,.023,.009),summer);
 float veil=pow(clamp(1.-length((st-vec2(.50,.85))*vec2(.90,1.15)),0.,1.),3.);
-c=mix(c,vec3(1.,.966,.94),.035*veil);
+c=mix(c,mix(mix(vec3(1.,.966,.94),vec3(.91,.95,1.),winter),vec3(.96,1.,.80),summer),.035*veil);c=mix(c,vec3(1.,.91,.72),autumn*.018*veil);
 }else{c=mix(c,soft,.055);c=1.-(1.-c)*(1.-glow*vec3(.19,.16,.18));}
-float edge=smoothstep(.42,.72,length((st-.5)*vec2(1.,.90)));c=mix(c,c*vec3(.93,.91,.96),edge*.42);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
-let gradeStrength=1,mistClock=0;const reduceMistMotion=!!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+c=mix(c,c*vec3(.94,.97,1.),rainWet*.40);float edge=smoothstep(.42,.72,length((st-.5)*vec2(1.,.90)));c=mix(c,c*vec3(.93,.91,.96),edge*.42);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
+let gradeStrength=1,mistClock=0,winter=0,summer=0,autumn=0,seasonIndex=0,seasonTransition=null;const seasons=["春","夏","秋","冬"],seasonNames=["spring","summer","autumn","winter"];
+const seasonFade=document.getElementById('seasonFade'),seasonTitle=document.getElementById('seasonTitle');
+const seasonButtons=seasons.map((_,i)=>document.getElementById('season'+i));
+// One shared weather timeline across seasons. Precipitation is rain in spring/summer/autumn,
+// snow in winter, with the same target, intensity, and remaining duration.
+// Each weather state lasts a random 60–120 seconds of visible, active viewing.
+const weatherDuration=()=>60+Math.random()*60;
+let weatherTarget=0,weatherAmount=0,weatherRemaining=weatherDuration(),weatherClock=0,weatherLast=null;
+document.addEventListener('visibilitychange',()=>{weatherLast=null;});
+function weatherLabel(){const label=seasons[seasonIndex];seasonTitle.textContent=label+'・'+(winter?(weatherTarget?'雪':'雪止み'):(weatherTarget?'雨':'晴'))+' / Phase 7.11';}
+function seasonLabel(){weatherLabel();seasonButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===seasonIndex)));}
+function changeSeason(next=(seasonIndex+1)%seasons.length){if(seasonTransition||!Number.isInteger(next)||next<0||next>3||next===seasonIndex)return;seasonTransition={start:performance.now(),next,changed:false};seasonButtons.forEach(b=>b.disabled=true);}
+function setWeather(target){weatherTarget=+!!target;weatherRemaining=weatherDuration();weatherLabel();ambientState();}
+function updateWeather(now){
+ const elapsed=weatherLast===null?0:Math.max(0,(now-weatherLast)/1000);weatherLast=now;
+ if(paused||document.hidden)return;
+ weatherClock+=elapsed;weatherRemaining-=elapsed;
+ // Retain both exact elapsed time and any overshoot rather than restarting on a season fade.
+ let blendElapsed=elapsed;
+ while(weatherRemaining<=0){const overshoot=-weatherRemaining;setWeather(!weatherTarget);weatherRemaining-=overshoot;blendElapsed=overshoot;}
+ const step=blendElapsed/4.5;weatherAmount=Math.max(0,Math.min(1,weatherAmount+Math.max(-step,Math.min(step,weatherTarget-weatherAmount))));
+}
+function updateSeason(now){if(!seasonTransition)return;const t=Math.max(0,Math.min(1,(now-seasonTransition.start)/3000));if(t>=.5&&!seasonTransition.changed){seasonIndex=seasonTransition.next;winter=+(seasonIndex===3);summer=+(seasonIndex===1);autumn=+(seasonIndex===2);seasonTransition.changed=true;seasonLabel();ambientState();}
+ const q=Math.sin(Math.PI*t);seasonFade.style.opacity=String(Math.pow(q,.85));if(t>=1){seasonFade.style.opacity='0';seasonTransition=null;seasonButtons.forEach(b=>b.disabled=false);}}
+seasonLabel();seasonButtons.forEach((b,i)=>b.onclick=()=>changeSeason(i));
+const reduceMistMotion=!!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 let postProgram=null,postBuf=null,postQ=-1,postTex=null,postFrame=null,postDepth=null,postW=0,postH=0,postOK=false,postInit=false;
 function setupPost(){if(postInit)return;postInit=true;try{postProgram=gl.createProgram();gl.attachShader(postProgram,shader(gl.VERTEX_SHADER,postVS));gl.attachShader(postProgram,shader(gl.FRAGMENT_SHADER,postFS));gl.linkProgram(postProgram);if(!gl.getProgramParameter(postProgram,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(postProgram));
 postQ=gl.getAttribLocation(postProgram,'q');postBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,postBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);postTex=gl.createTexture();postFrame=gl.createFramebuffer();postDepth=gl.createRenderbuffer();}catch(e){postProgram=null;console.warn('Optical glow unavailable',e)}}
@@ -522,26 +858,35 @@ gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,postTex);gl.texImage2
 for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
 gl.bindRenderbuffer(gl.RENDERBUFFER,postDepth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,postFrame);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,postTex,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,postDepth);postOK=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);return postOK}
 function sceneAttributes(){gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(const [i,name] of ['p','n','c'].entries()){let a=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,i*12)}gl.bindBuffer(gl.ARRAY_BUFFER,texBuf);let a=gl.getAttribLocation(prog,'t');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,12,0)}
-function showPost(){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cvs.width,cvs.height);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);for(const n of ['p','n','c','t'])gl.disableVertexAttribArray(gl.getAttribLocation(prog,n));gl.useProgram(postProgram);gl.bindBuffer(gl.ARRAY_BUFFER,postBuf);gl.enableVertexAttribArray(postQ);gl.vertexAttribPointer(postQ,2,gl.FLOAT,false,8,0);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,postTex);gl.uniform1i(gl.getUniformLocation(postProgram,'picture'),2);gl.uniform2f(gl.getUniformLocation(postProgram,'pixel'),1/postW,1/postH);gl.uniform1f(gl.getUniformLocation(postProgram,'dream'),gradeStrength);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disableVertexAttribArray(postQ);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.activeTexture(gl.TEXTURE0);}
+function showPost(){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cvs.width,cvs.height);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);for(const n of ['p','n','c','t'])gl.disableVertexAttribArray(gl.getAttribLocation(prog,n));gl.useProgram(postProgram);gl.bindBuffer(gl.ARRAY_BUFFER,postBuf);gl.enableVertexAttribArray(postQ);gl.vertexAttribPointer(postQ,2,gl.FLOAT,false,8,0);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,postTex);gl.uniform1i(gl.getUniformLocation(postProgram,'picture'),2);gl.uniform2f(gl.getUniformLocation(postProgram,'pixel'),1/postW,1/postH);gl.uniform1f(gl.getUniformLocation(postProgram,'dream'),gradeStrength);gl.uniform1f(gl.getUniformLocation(postProgram,'winter'),winter);gl.uniform1f(gl.getUniformLocation(postProgram,'summer'),summer);gl.uniform1f(gl.getUniformLocation(postProgram,'autumn'),autumn);gl.uniform1f(gl.getUniformLocation(postProgram,'rainWet'),winter?0:weatherAmount);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disableVertexAttribArray(postQ);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.activeTexture(gl.TEXTURE0);}
 
 
-const petalVS=`attribute vec4 origin,params;uniform vec3 eye,rt,up,fw;uniform float aspect,scale,clock,viewHeight;varying mediump float rot,fade,thin,tone;
+const petalVS=`attribute vec4 origin,params;uniform vec3 eye,rt,up,fw;uniform float aspect,scale,clock,viewHeight;uniform mediump float winter,autumn,rain,opacity;varying mediump float rot,fade,thin,tone,streakSize;
 void main(){
  float period=origin.y/params.x;
  float age=mod(clock+origin.w,period);
  float y=origin.y-age*params.x;
  float t=age+params.z;
  vec3 p=vec3(origin.x-.21*age+.20*sin(t*1.15)+.08*sin(t*2.4),y+.055*sin(t*2.1),origin.z+.10*age+.26*cos(t*.95));
+ if(rain>.5){p=vec3(origin.x-.23*age,y,origin.z+.09*age);}else if(winter>.5){p=vec3(origin.x-.064*age+.28*sin(t*.85),y+.045*sin(t*1.4),origin.z+.047*age+.19*cos(t*.77));}else if(autumn>.5){p=vec3(origin.x-.14*age+.45*sin(t*.83),y+.080*sin(t*1.9),origin.z+.085*age+.33*cos(t*.92));}
  vec3 d=p-eye;float z=dot(d,fw);
  gl_Position=vec4(dot(d,rt)*scale/aspect,dot(d,up)*scale,1.002002*z-.2002002,z);
- gl_PointSize=clamp(viewHeight*scale*params.y/max(z,.2),2.0,25.);
- fade=smoothstep(0.,.9,age)*smoothstep(.04,.42,y)*exp(-length(d)*.035);
+ gl_PointSize=clamp(viewHeight*scale*params.y/max(z,.2),rain>.5?4.:winter>.5?1.25:2.0,rain>.5?28.:winter>.5?16.:25.);
+ streakSize=gl_PointSize;fade=(rain>.5?smoothstep(0.,.08,age):smoothstep(0.,.9,age))*smoothstep(.04,.42,y)*exp(-length(d)*.035)*opacity;
  rot=t*(.65+params.w)+params.z;thin=.32+.68*abs(sin(t*1.9+params.z));tone=params.w;
  if(z<.12||y<.055)fade=0.;
 }`;
-const petalFS=`precision mediump float;varying mediump float rot,fade,thin,tone;
-void main(){vec2 q=gl_PointCoord*2.-1.;float co=cos(rot),si=sin(rot);q=mat2(co,-si,si,co)*q;
- q.y/=thin;float shape=length(vec2(q.x*.94,q.y*1.28));float notch=1.-smoothstep(.04,.30,length(q-vec2(.89,0.)));
+const petalFS=`precision mediump float;uniform mediump float winter,autumn,rain;varying mediump float rot,fade,thin,tone,streakSize;
+void main(){vec2 q=gl_PointCoord*2.-1.;if(rain>.5){// Thin rain line with a pale center and cool edge, visible against both sky and foliage.
+ float w=max(.065,1.8/streakSize),x=abs(q.x+q.y*.095);
+ float edge=1.-smoothstep(w*.55,w*1.35,x);
+ float core=1.-smoothstep(w*.18,w*.72,x);
+ float a=edge*(1.-smoothstep(.50,.98,abs(q.y)))*fade;
+ if(a<.012)discard;
+ gl_FragColor=vec4(mix(vec3(.43,.53,.64),vec3(.94,.97,1.),core),a*(.62+.20*core));return;}if(winter>.5){float a=(1.-smoothstep(.20,1.,length(q)))*fade;if(a<.014)discard;gl_FragColor=vec4(.96,.98,1.,a*.92);return;}float co=cos(rot),si=sin(rot);q=mat2(co,-si,si,co)*q;
+ q.y/=thin;
+ if(autumn>.5){float f=abs(q.x)+pow(abs(q.y)*1.65,1.5);float a=(1.-smoothstep(.79,1.,f))*fade;if(a<.014)discard;vec3 col=mix(vec3(.48,.22,.08),vec3(.90,.63,.26),tone);col=mix(col,col*vec3(.65,.52,.36),(1.-smoothstep(.018,.075,abs(q.y)))*.35);gl_FragColor=vec4(col,a*.95);return;}
+ float shape=length(vec2(q.x*.94,q.y*1.28));float notch=1.-smoothstep(.04,.30,length(q-vec2(.89,0.)));
  float a=(1.-smoothstep(.78,1.,shape))*(1.-notch*.7)*fade;
  if(a<.014)discard;
  vec3 col=mix(vec3(.88,.57,.70),vec3(1.,.96,.94),clamp(tone*.7+.20+q.y*.12,0.,1.));
@@ -553,21 +898,31 @@ for(const tree of LAYOUT.trees){
  for(let i=0;i<count;i++){let a=pr()*Math.PI*2,r=tree.canopy_d*.38*Math.sqrt(pr()),y=tree.height*(.68+.27*pr()),speed=.19+.20*pr();
  petalSeeds.push(tree.x+Math.cos(a)*r,y,tree.z+Math.sin(a)*r,pr()*y/speed,speed,.040+.033*pr(),pr()*30,pr());}
 }
-let petalProgram=null,petalBuf=null,petalAttrs=[],petalUniforms={};
+const snowSeeds=[];for(let i=0;i<(mobileProfile?620:1350);i++){let x=-3+pr()*42,z=-5+pr()*42,y=6+pr()*5,speed=.40+.44*pr();snowSeeds.push(x,y,z,pr()*y/speed,speed,.025+.040*pr(),pr()*30,pr());}
+const autumnSeeds=[];for(const tree of LAYOUT.trees){let count=mobileProfile?28:46;for(let i=0;i<count;i++){let a=pr()*6.283,r=tree.canopy_d*.43*Math.sqrt(pr()),y=tree.height*(.49+.46*pr()),speed=.32+.33*pr();autumnSeeds.push(tree.x+Math.cos(a)*r,y,tree.z+Math.sin(a)*r,pr()*y/speed,speed,.054+.035*pr(),pr()*30,pr());}}
+const rainSeeds=[];for(let i=0;i<(mobileProfile?1100:2250);i++){let x=-2+pr()*37,z=-3+pr()*39,y=7+pr()*5,speed=5.4+pr()*3.1;rainSeeds.push(x,y,z,pr()*y/speed,speed,.105+.075*pr(),pr()*30,pr());}
+let rainBuf=null,autumnBuf=null,snowBuf=null,petalProgram=null,petalBuf=null,petalAttrs=[],petalUniforms={};
 try{petalProgram=gl.createProgram();gl.attachShader(petalProgram,shader(gl.VERTEX_SHADER,petalVS));gl.attachShader(petalProgram,shader(gl.FRAGMENT_SHADER,petalFS));gl.linkProgram(petalProgram);if(!gl.getProgramParameter(petalProgram,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(petalProgram));petalBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,petalBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(petalSeeds),gl.STATIC_DRAW);
- petalAttrs=['origin','params'].map(n=>gl.getAttribLocation(petalProgram,n));for(const n of ['eye','rt','up','fw','aspect','scale','clock','viewHeight'])petalUniforms[n]=gl.getUniformLocation(petalProgram,n);
+ snowBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(snowSeeds),gl.STATIC_DRAW);
+ autumnBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,autumnBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(autumnSeeds),gl.STATIC_DRAW);
+ rainBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,rainBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(rainSeeds),gl.STATIC_DRAW);
+ petalAttrs=['origin','params'].map(n=>gl.getAttribLocation(petalProgram,n));for(const n of ['eye','rt','up','fw','aspect','scale','clock','viewHeight','winter','autumn','rain','opacity'])petalUniforms[n]=gl.getUniformLocation(petalProgram,n);
 }catch(e){petalProgram=null;console.warn('Petals unavailable',e)}
 function drawPetals(fw,rt,up,scale,height){
  if(!petalProgram||reduceMistMotion)return;
+ // No flying petals/leaves while rain is visible. Snow can stop without melting.
+ const rain=!winter&&weatherAmount>.14;
+ const opacity=winter?weatherAmount:rain?Math.max(0,(weatherAmount-.14)/.86):summer?0:Math.max(0,1-weatherAmount/.14);
+ if(opacity<.001)return;
  for(const n of ['p','n','c','t'])gl.disableVertexAttribArray(gl.getAttribLocation(prog,n));
- gl.useProgram(petalProgram);gl.bindBuffer(gl.ARRAY_BUFFER,petalBuf);
+ gl.useProgram(petalProgram);gl.bindBuffer(gl.ARRAY_BUFFER,rain?rainBuf:winter?snowBuf:autumn?autumnBuf:petalBuf);
  for(let i=0;i<2;i++){gl.enableVertexAttribArray(petalAttrs[i]);gl.vertexAttribPointer(petalAttrs[i],4,gl.FLOAT,false,32,i*16)}
- const p=petalUniforms;gl.uniform3f(p.eye,camera.x,eyeY(),camera.z);gl.uniform3fv(p.fw,fw);gl.uniform3fv(p.rt,rt);gl.uniform3fv(p.up,up);gl.uniform1f(p.aspect,cvs.width/cvs.height);gl.uniform1f(p.scale,scale);gl.uniform1f(p.clock,mistClock);gl.uniform1f(p.viewHeight,height);
- gl.depthMask(false);gl.drawArrays(gl.POINTS,0,petalSeeds.length/8);gl.depthMask(true);
+ const p=petalUniforms;gl.uniform3f(p.eye,camera.x,eyeY(),camera.z);gl.uniform3fv(p.fw,fw);gl.uniform3fv(p.rt,rt);gl.uniform3fv(p.up,up);gl.uniform1f(p.aspect,cvs.width/cvs.height);gl.uniform1f(p.scale,scale);gl.uniform1f(p.clock,rain?weatherClock:mistClock);gl.uniform1f(p.viewHeight,height);gl.uniform1f(p.winter,winter);gl.uniform1f(p.autumn,autumn);gl.uniform1f(p.rain,+rain);gl.uniform1f(p.opacity,opacity);
+ gl.depthMask(false);gl.drawArrays(gl.POINTS,0,(rain?rainSeeds:winter?snowSeeds:autumn?autumnSeeds:petalSeeds).length/8);gl.depthMask(true);
  for(const a of petalAttrs)gl.disableVertexAttribArray(a);
 }
 
-let camera={x:0,z:0,yaw:0,pitch:0},keys=new Set(),paused=false;let last=performance.now();const spawn=LAYOUT.spawn;let gaitPhase=0,gaitAmp=0,eyeBob=0,bobEnabled=!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+let camera={x:0,z:0,yaw:0,pitch:0},keys=new Set(),paused=false;let last=performance.now();const spawn=LAYOUT.spawn;let gaitPhase=0,gaitAmp=0,eyeBob=0,gaitContacts=0,bobEnabled=!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 const seatBtn=document.getElementById('seatBtn');let seated=false,seatReturn=null,seatEye=spawn.height;
 function eyeY(){return seatEye+eyeBob}
 function seatNearby(){return Math.hypot(camera.x-bench.x,camera.z-bench.z)<2.15}
@@ -590,9 +945,24 @@ function move(dt){if(paused||document.hidden)return;
  seatEye+=( (seated?bench.eyeHeight:spawn.height)-seatEye)*(1-Math.exp(-dt*8));
  if(f){const speed=1.65*dt*f;walk(Math.sin(camera.yaw)*speed,Math.cos(camera.yaw)*speed)}
 }
+function advanceGait(moved,dt){
+ let contact=false;
+ if(moved>1e-6){
+  const prev=gaitPhase,next=prev+moved/.86*2*Math.PI;
+  const trough=1.5*Math.PI,period=2*Math.PI;
+  contact=Math.floor((next-trough)/period)>Math.floor((prev-trough)/period);
+  gaitPhase=next%period;
+  if(contact)gaitContacts++;
+ }
+ const target=bobEnabled&&dt>0?.028*Math.min(1,moved/(1.65*dt)):0;
+ gaitAmp+=(target-gaitAmp)*(1-Math.exp(-dt*(target>gaitAmp?9:14)));
+ eyeBob=gaitAmp*Math.sin(gaitPhase);
+ if(Math.abs(gaitAmp)<.0001){gaitAmp=0;eyeBob=0}
+ return contact;
+}
 function resize(){let dpr=Math.min(window.devicePixelRatio||1,quality.dpr,quality.max/Math.max(1,cvs.clientWidth,cvs.clientHeight)),w=Math.max(1,Math.round(cvs.clientWidth*dpr)),h=Math.max(1,Math.round(cvs.clientHeight*dpr));if(cvs.width!==w||cvs.height!==h){cvs.width=w;cvs.height=h}gl.viewport(0,0,w,h)}
 const map=document.getElementById('map'),mc=map.getContext('2d');function drawMap(){if(!map.classList.contains('show'))return;const k=map.width/32;mc.clearRect(0,0,map.width,map.height);mc.fillStyle='#a5bb89';mc.fillRect(0,0,map.width,map.height);mc.strokeStyle='#d8c5a5';mc.lineWidth=9;mc.lineJoin='round';mc.beginPath();LAYOUT.route.forEach((p,i)=>i?mc.lineTo(p[0]*k,p[1]*k):mc.moveTo(p[0]*k,p[1]*k));mc.stroke();for(const p of planting){mc.fillStyle='#58774c';mc.beginPath();mc.arc(p.x*k,p.z*k,p.r*k*.65,0,7);mc.fill()}for(const t of LAYOUT.trees){mc.fillStyle='#e8c4c9';mc.beginPath();mc.arc(t.x*k,t.z*k,t.canopy_d/2*k,0,7);mc.fill()}for(const b of LAYOUT.buildings){mc.fillStyle='#a8796c';mc.beginPath();for(const [i,p] of [[b.x,b.z],[b.x+b.w,b.z],[b.x+b.w,b.z+b.d],[b.x,b.z+b.d]].entries()){const [x,z]=b.transform?gardenWorld(...p):p;i?mc.lineTo(x*k,z*k):mc.moveTo(x*k,z*k)}mc.closePath();mc.fill();mc.fillStyle='#fff';mc.font='bold 22px sans-serif';mc.textAlign='center';const cp=[b.x+b.w/2,b.z+b.d/2], [cx,cz]=b.transform?gardenWorld(...cp):cp;mc.fillText(b.id.length>2?'棟':b.id,cx*k,cz*k+8)}mc.save();mc.strokeStyle='#5f5145';mc.lineWidth=2;mc.beginPath();const gm=(x,z)=>{const [a,b]=gardenWorld(x,z);mc.moveTo(a*k,b*k)},gl=(x,z)=>{const [a,b]=gardenWorld(x,z);mc.lineTo(a*k,b*k)};gm(gL,gS);gl(gL,gN);gl(gR,gN);gl(gR,gS);let fx=gL;for(const [a,b] of garden.frontGates){gm(fx,gS);gl(a,gS);fx=b}gm(fx,gS);gl(gR,gS);mc.stroke();mc.restore();for(const p of LAYOUT.props){mc.fillStyle='#618d9b';mc.fillRect((p.x-p.footprint[0]/2)*k,(p.z-p.footprint[1]/2)*k,p.footprint[0]*k,p.footprint[1]*k)}mc.save();mc.translate(bench.x*k,bench.z*k);mc.fillStyle='#73513b';mc.strokeStyle='#fff5d8';mc.lineWidth=2;mc.beginPath();mc.arc(0,0,5.8,0,7);mc.fill();mc.stroke();mc.font='bold 17px sans-serif';mc.textAlign='center';mc.strokeStyle='#f5efda';mc.lineWidth=3;mc.strokeText('ベンチ',0,21);mc.fillText('ベンチ',0,21);mc.restore();mc.save();mc.fillStyle='#f3eee0';mc.fillRect(map.width-81,0,81,23);mc.fillStyle='#355665';mc.font='bold 16px sans-serif';mc.textAlign='right';mc.fillText('給水塔 ↗',map.width-5,17);mc.restore();mc.save();mc.translate(camera.x*k,camera.z*k);mc.rotate(-camera.yaw);mc.fillStyle='#20382e';mc.strokeStyle='#fff';mc.lineWidth=2;mc.beginPath();mc.moveTo(0,14);mc.lineTo(-7,-6);mc.lineTo(7,-6);mc.closePath();mc.fill();mc.stroke();mc.restore()}
-let frameCount=0;function render(now){if(now-last<quality.frame){requestAnimationFrame(render);return}let dt=Math.min(mobileProfile?.085:.05,(now-last)/1000);last=now;if(!paused&&!document.hidden&&!reduceMistMotion)mistClock+=Math.max(0,dt);const prevX=camera.x,prevZ=camera.z;move(dt);seatLabel();const moved=Math.hypot(camera.x-prevX,camera.z-prevZ);updateSound(moved,dt,now);if(moved>1e-6)gaitPhase=(gaitPhase+moved/0.86*2*Math.PI)%(2*Math.PI);const target=bobEnabled&&dt>0?0.028*Math.min(1,moved/(1.65*dt)):0;gaitAmp+=(target-gaitAmp)*(1-Math.exp(-dt*(target>gaitAmp?9:14)));eyeBob=gaitAmp*Math.sin(gaitPhase);if(Math.abs(gaitAmp)<0.0001){gaitAmp=0;eyeBob=0}resize();let optical=ensurePost(cvs.width,cvs.height);gl.bindFramebuffer(gl.FRAMEBUFFER,optical?postFrame:null);gl.viewport(0,0,optical?postW:cvs.width,optical?postH:cvs.height);sceneAttributes();gl.clearColor(.965+.010*gradeStrength,.953+.008*gradeStrength,.928+.018*gradeStrength,1);document.getElementById('screen').classList.toggle('fallback',!optical&&gradeStrength===1);let sy=Math.sin(camera.yaw),cy=Math.cos(camera.yaw),sp=Math.sin(camera.pitch),cp=Math.cos(camera.pitch),fw=[sy*cp,sp,cy*cp],rt=[-cy,0,sy],up=cross(rt,fw);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(U.eye,camera.x,eyeY(),camera.z);gl.uniform3fv(U.fw,fw);gl.uniform3fv(U.rt,rt);gl.uniform3fv(U.up,up);gl.uniform1f(U.aspect,cvs.width/cvs.height);const lensScale=Math.min(1/Math.tan(spawn.fov_deg*Math.PI/360),(cvs.width/cvs.height)/Math.tan(52*Math.PI/360));gl.uniform1f(U.scale,lensScale);gl.uniform1f(U.texReady,texReady);gl.uniform1i(U.atlas,0);gl.uniform1i(U.shadowTex,1);gl.uniform1f(U.shadowReady,shadowReady);gl.uniform1f(U.dream,gradeStrength);gl.uniform1f(U.mistTime,mistClock);gl.uniform3f(U.mistEye,camera.x,eyeY(),camera.z);gl.uniform1f(U.lifeTime,reduceMistMotion?0:mistClock);gl.drawArrays(gl.TRIANGLES,0,data.length/9);drawPetals(fw,rt,up,lensScale,optical?postH:cvs.height);if(optical)showPost();drawMap();if(++frameCount===1)loadingNotice.classList.add("hidden");requestAnimationFrame(render)}
+let frameCount=0;function render(now){if(now-last<quality.frame){requestAnimationFrame(render);return}let dt=Math.min(mobileProfile?.085:.05,(now-last)/1000);last=now;updateSeason(now);updateWeather(now);if(!paused&&!document.hidden&&!reduceMistMotion)mistClock+=Math.max(0,dt);const prevX=camera.x,prevZ=camera.z;move(dt);seatLabel();const moved=Math.hypot(camera.x-prevX,camera.z-prevZ);const contact=advanceGait(moved,dt);updateSound(contact,now);resize();let optical=ensurePost(cvs.width,cvs.height);gl.bindFramebuffer(gl.FRAMEBUFFER,optical?postFrame:null);gl.viewport(0,0,optical?postW:cvs.width,optical?postH:cvs.height);sceneAttributes();if(winter)gl.clearColor(.89,.923,.95,1);else if(summer)gl.clearColor(.91,.94,.85,1);else if(autumn)gl.clearColor(.956,.912,.837,1);else gl.clearColor(.965+.010*gradeStrength,.953+.008*gradeStrength,.928+.018*gradeStrength,1);if(!winter&&weatherAmount){const w=weatherAmount*.76;const sky=summer?[.91,.94,.85]:autumn?[.956,.912,.837]:[.965+.010*gradeStrength,.953+.008*gradeStrength,.928+.018*gradeStrength];gl.clearColor(sky[0]*(1-w)+.73*w,sky[1]*(1-w)+.78*w,sky[2]*(1-w)+.82*w,1);}document.getElementById('screen').classList.toggle('fallback',!optical&&gradeStrength===1);let sy=Math.sin(camera.yaw),cy=Math.cos(camera.yaw),sp=Math.sin(camera.pitch),cp=Math.cos(camera.pitch),fw=[sy*cp,sp,cy*cp],rt=[-cy,0,sy],up=cross(rt,fw);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(U.eye,camera.x,eyeY(),camera.z);gl.uniform3fv(U.fw,fw);gl.uniform3fv(U.rt,rt);gl.uniform3fv(U.up,up);gl.uniform1f(U.aspect,cvs.width/cvs.height);const lensScale=Math.min(1/Math.tan(spawn.fov_deg*Math.PI/360),(cvs.width/cvs.height)/Math.tan(52*Math.PI/360));gl.uniform1f(U.scale,lensScale);gl.uniform1f(U.texReady,texReady);gl.uniform1i(U.atlas,0);gl.uniform1i(U.shadowTex,1);gl.uniform1f(U.shadowReady,shadowReady);gl.uniform1f(U.dream,gradeStrength);gl.uniform1f(U.mistTime,mistClock);gl.uniform3f(U.mistEye,camera.x,eyeY(),camera.z);gl.uniform1f(U.lifeTime,reduceMistMotion?0:mistClock);gl.uniform1f(U.winter,winter);gl.uniform1f(U.summer,summer);gl.uniform1f(U.autumn,autumn);gl.uniform1f(U.rainWet,winter?0:weatherAmount);gl.uniform1f(U.dryWeeds,0);gl.drawArrays(gl.TRIANGLES,0,winter||autumn?winterVertexCount:springVertexCount);if(summer)gl.drawArrays(gl.TRIANGLES,winterVertexCount,summerVertexCount-winterVertexCount);if(autumn){gl.uniform1f(U.dryWeeds,1);gl.drawArrays(gl.TRIANGLES,dryWeedBegin,summerVertexCount-dryWeedBegin);gl.uniform1f(U.dryWeeds,0);gl.drawArrays(gl.TRIANGLES,summerVertexCount,data.length/9-summerVertexCount);}drawPetals(fw,rt,up,lensScale,optical?postH:cvs.height);if(optical)showPost();drawMap();if(++frameCount===1)loadingNotice.classList.add("hidden");requestAnimationFrame(render)}
 let active=null,px=0,py=0,dragSign=1;function adjust(dx,dy,sign=1){camera.yaw-=dx*.004*sign;camera.pitch=Math.max(-1.05,Math.min(1.05,camera.pitch+dy*.004))}
 cvs.addEventListener('pointerdown',e=>{if(active!==null)return;active=e.pointerId;dragSign=e.pointerType==='touch'?-1:1;px=e.clientX;py=e.clientY;cvs.setPointerCapture(e.pointerId);cvs.focus({preventScroll:true});e.preventDefault()});cvs.addEventListener('pointermove',e=>{if(e.pointerId===active){adjust(e.clientX-px,e.clientY-py,dragSign);px=e.clientX;py=e.clientY}});for(const n of ['pointerup','pointercancel','lostpointercapture'])cvs.addEventListener(n,e=>{if(e.pointerId===active){active=null;dragSign=1}});
 const allowed=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat){toggleSeat();e.preventDefault();return}if(allowed.has(e.code)){keys.add(e.code);e.preventDefault()}});addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>keys.clear());
@@ -605,7 +975,7 @@ const bobBtn=document.getElementById("bobBtn");function bobLabel(){bobBtn.textCo
 // Audio is intentionally silent until an explicit gesture. The music is embedded, not streamed.
 const musicSource=mobileProfile?"assets/sunlight-mobile.mp3":"assets/sunlight-desktop.mp3";
 const soundBtn=document.getElementById('soundBtn'),musicLevel=document.getElementById('musicLevel'),ambientEnabled=document.getElementById('ambientEnabled');
-let music=null,audioCtx=null,ambGain=null,windGain=null,footBuffer=null,soundOn=false,soundBusy=false,stepDistance=0,birdAt=0;
+let music=null,audioCtx=null,ambGain=null,windGain=null,cicadaGain=null,rainGain=null,footBuffer=null,soundOn=false,soundBusy=false,birdAt=0;
 function audioLabel(){soundBtn.textContent=soundBusy?'音：準備中':soundOn?'音：ON':'音：OFF';soundBtn.setAttribute('aria-pressed',String(soundOn));soundBtn.setAttribute('aria-label',soundOn?'音を停止':'音を再生');}
 function initMusic(){
  if(music)return;
@@ -623,25 +993,54 @@ function initAmbient(){
  const high=audioCtx.createBiquadFilter();high.type='highpass';high.frequency.value=95;
  windGain=audioCtx.createGain();windGain.gain.value=.115;src.connect(low).connect(high).connect(windGain).connect(ambGain);src.start();
  const lfo=audioCtx.createOscillator(),amt=audioCtx.createGain();lfo.frequency.value=.105;amt.gain.value=.049;lfo.connect(amt).connect(windGain.gain);lfo.start();
+ // Creative synthesis of a Minmin-zemi-like call, not a field recording.
+ // Long "miiin", four articulated "min" syllables, and a tapering final "miiin".
+ const cicada=audioCtx.createBuffer(1,sr*23,sr),cd=cicada.getChannelData(0);
+ const phrases=[
+  [1.0,1.20,1],[2.25,.52,.88],[2.84,.52,.94],[3.43,.54,.94],[4.04,.56,.85],[4.66,1.33,.95],
+  [12.15,1.05,.79],[13.28,.47,.73],[13.81,.51,.8],[14.38,.52,.8],[14.98,.48,.75],[15.52,1.2,.83],
+  [18.9,.96,.26],[19.96,.44,.25],[20.48,.48,.25],[21.03,.49,.25],[21.58,1.08,.23]
+ ];
+ let cn=0,osc=0,pulse=0;
+ for(let i=0;i<cd.length;i++){
+  const t=i/sr;cn=.30*cn+.70*(Math.random()*2-1);
+  let a=0,shape=0,shift=0;for(const [start,len,strength] of phrases){const u=(t-start)/len;if(u>=0&&u<1){const attack=Math.min(1,u/.13),release=Math.min(1,(1-u)/.20);a=strength*attack*release*(.70+.30*Math.sin(Math.PI*u));shape=u;shift=start>18?-430:start>10?-115:0;break;}}
+  const f=3400+560*Math.sin(Math.PI*shape*.85)+shift+85*Math.sin(t*17);
+  osc+=2*Math.PI*f/sr;pulse+=2*Math.PI*(133+15*Math.sin(t*5)+19*shape)/sr;
+  const buzz=.33+.67*Math.pow(.5+.5*Math.sin(pulse),2);
+  const timbre=.49*Math.sin(osc)+.16*Math.sin(osc*1.18)+.09*Math.sin(osc*.81)+.42*cn;
+  cd[i]=a*buzz*timbre*.84;
+ }
+ const insect=audioCtx.createBufferSource();insect.buffer=cicada;insect.loop=true;
+ const resonance=audioCtx.createBiquadFilter();resonance.type="bandpass";resonance.frequency.value=3650;resonance.Q.value=1.5;
+ const insectHigh=audioCtx.createBiquadFilter();insectHigh.type="highpass";insectHigh.frequency.value=2100;
+ cicadaGain=audioCtx.createGain();cicadaGain.gain.value=0;insect.connect(resonance).connect(insectHigh).connect(cicadaGain).connect(ambGain);insect.start();
+ const rainNoise=audioCtx.createBuffer(1,sr*4,sr),rd=rainNoise.getChannelData(0);
+ let rv=0;for(let i=0;i<rd.length;i++){rv=.58*rv+.42*(Math.random()*2-1);rd[i]=rv*Math.min(1,i/512,(rd.length-1-i)/512);}
+ const rainSrc=audioCtx.createBufferSource();rainSrc.buffer=rainNoise;rainSrc.loop=true;
+ const rainLow=audioCtx.createBiquadFilter();rainLow.type='lowpass';rainLow.frequency.value=4400;
+ const rainHigh=audioCtx.createBiquadFilter();rainHigh.type='highpass';rainHigh.frequency.value=310;
+ rainGain=audioCtx.createGain();rainGain.gain.value=0;rainSrc.connect(rainLow).connect(rainHigh).connect(rainGain).connect(ambGain);rainSrc.start();
  footBuffer=audioCtx.createBuffer(1,Math.floor(sr*.16),sr);let f=footBuffer.getChannelData(0),n=0;
  for(let i=0;i<f.length;i++){n=.77*n+.23*(Math.random()*2-1);const t=i/sr;f[i]=n*Math.exp(-t*23)*Math.min(1,t/.013)*.9;}
 }
-function ambientState(){if(!audioCtx||!ambGain)return;ambGain.gain.setTargetAtTime(soundOn&&ambientEnabled.checked?.58:0,audioCtx.currentTime,.10)}
+function ambientState(){if(!audioCtx||!ambGain)return;ambGain.gain.setTargetAtTime(soundOn&&ambientEnabled.checked?.58:0,audioCtx.currentTime,.10);if(cicadaGain)cicadaGain.gain.setTargetAtTime(summer&&!weatherTarget&&soundOn&&ambientEnabled.checked?.30:0,audioCtx.currentTime,.35)}
 function footstep(){
  if(!audioCtx||audioCtx.state!=='running'||!footBuffer)return;
- const src=audioCtx.createBufferSource();src.buffer=footBuffer;src.playbackRate.value=.90+Math.random()*.23;
- const f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();f.type='lowpass';f.frequency.value=850+Math.random()*450;g.gain.value=.11+Math.random()*.04;src.connect(f).connect(g).connect(ambGain);src.start();
+ const src=audioCtx.createBufferSource();src.buffer=footBuffer;src.playbackRate.value=winter?.72+Math.random()*.18:autumn?.81+Math.random()*.38:.90+Math.random()*.23;
+ const f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();f.type='lowpass';f.frequency.value=winter?2200+Math.random()*600:autumn?2500+Math.random()*1500:850+Math.random()*450;g.gain.value=winter?.084+Math.random()*.03:autumn?.09+Math.random()*.045:.11+Math.random()*.04;src.connect(f).connect(g).connect(ambGain);src.start();
 }
 function bird(){
  if(!audioCtx||audioCtx.state!=='running')return;
  let t=audioCtx.currentTime;const count=Math.random()>.55?3:2,base=1900+Math.random()*750;
  for(let i=0;i<count;i++){let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';let start=t+i*.17;o.frequency.setValueAtTime(base*.88,start);o.frequency.exponentialRampToValueAtTime(base*1.18,start+.047);o.frequency.exponentialRampToValueAtTime(base*.95,start+.12);g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(.023,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+.13);o.connect(g).connect(ambGain);o.start(start);o.stop(start+.15)}
 }
-function updateSound(moved,dt,now){
- if(!soundOn||!ambientEnabled.checked||paused||document.hidden){stepDistance=0;return}
- if(moved>0){stepDistance+=moved;if(stepDistance>=.43){stepDistance-=.43;footstep()}}
+function updateSound(contact,now){
+ if(!soundOn||!ambientEnabled.checked||paused||document.hidden)return;
+ if(rainGain)rainGain.gain.setTargetAtTime(winter?0:weatherAmount*.105,audioCtx.currentTime,.25);
+ if(contact)footstep();
  if(!birdAt)birdAt=now+6500;
- if(now>birdAt){bird();birdAt=now+10000+Math.random()*15000}
+ if(now>birdAt){if(!winter&&!summer&&!autumn&&!weatherTarget)bird();birdAt=now+10000+Math.random()*15000}
 }
 soundBtn.onclick=async()=>{
  if(soundBusy)return;
@@ -657,6 +1056,6 @@ ambientEnabled.onchange=ambientState;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundOn){soundOn=false;music?.pause();ambientState();audioLabel()}});
 audioLabel();
 
-window.__walkTest={petals:()=>petalProgram?petalSeeds.length/8:0,sound:()=>soundOn,grade:()=>gradeStrength,mistTime:()=>mistClock,shadowReady:()=>shadowReady,postReady:()=>postOK,textureReady:()=>texReady,eyeHeight:()=>eyeY(),planting,state:()=>({...camera}),blocked,walk,reset,adjust,triangles:data.length/27,obstacles:obstacles.map(o=>({...o})),layout:LAYOUT,gardenWorld,gardenLocal,profile:()=>({mobile:mobileProfile,...quality,musicSource}),seatNearby,toggleSeat,seated:()=>seated,ready:true};
+window.__walkTest={gait:()=>({phase:gaitPhase,bob:eyeBob,contacts:gaitContacts}),advanceGait,weather:()=>({target:weatherTarget,amount:weatherAmount,remaining:weatherRemaining}),rainDrops:()=>rainSeeds.length/8,setWeather,commonWeedCount:summerWeedPatches.length-commonWeedBegin,summerWeedPatches:summerWeedPatches.map(p=>({...p})),season:()=>seasonNames[seasonIndex],summerTriangles:(springVertexCount+summerVertexCount-winterVertexCount)/3,autumnTriangles:(winterVertexCount+summerVertexCount-dryWeedBegin+data.length/9-summerVertexCount)/3,fallenCount,autumnLeaves:()=>autumnSeeds.length/8,winterTriangles:winterVertexCount/3,changeSeason,transition:()=>seasonTransition!==null,snowflakes:()=>snowSeeds.length/8,springTriangles:springVertexCount/3,petals:()=>petalProgram?petalSeeds.length/8:0,sound:()=>soundOn,grade:()=>gradeStrength,mistTime:()=>mistClock,shadowReady:()=>shadowReady,postReady:()=>postOK,textureReady:()=>texReady,eyeHeight:()=>eyeY(),planting,state:()=>({...camera}),blocked,walk,reset,adjust,triangles:data.length/27,obstacles:obstacles.map(o=>({...o})),layout:LAYOUT,gardenWorld,gardenLocal,profile:()=>({mobile:mobileProfile,...quality,musicSource}),seatNearby,toggleSeat,seated:()=>seated,ready:true};
 requestAnimationFrame(render);
 </script></body></html>
