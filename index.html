@@ -4,7 +4,7 @@
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#e5ded1;color:#fff;font-family:system-ui,-apple-system,sans-serif;touch-action:none}#scene{display:block;width:100%;height:100%;touch-action:none;outline:none}#screen{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 48%,rgba(96,68,91,.07) 100%);}#top{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;text-shadow:0 1px 8px #302b25a0}#title{font-size:15px;font-weight:600;letter-spacing:.08em}#title span{display:block;font-size:10px;font-weight:400;opacity:.8;letter-spacing:.12em}#actions{display:flex;gap:6px;pointer-events:auto;}button{font:inherit;color:#fff;background:#283a32a8;border:1px solid #ffffff42;border-radius:8px;padding:9px 12px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}button:active{background:#e5e8d6b5;color:#1f382a}#hint{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:7px 14px;background:#293a308a;border-radius:30px;color:#fff;font-size:12px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 4px #222}#mobileHint{display:none}#pad{display:none;position:fixed;left:max(13px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));grid-template:repeat(2,49px)/repeat(3,49px);gap:5px;touch-action:none}#pad button{font-size:20px;padding:0;touch-action:none;user-select:none; -webkit-user-select:none}#pad .up{grid-column:2}#pad .left{grid-column:1;grid-row:2}#pad .down{grid-column:2;grid-row:2}#pad .right{grid-column:3;grid-row:2}#map{position:fixed;right:max(14px,env(safe-area-inset-right));top:66px;background:#29382de0;border:1px solid #ffffff55;border-radius:10px;display:none;width:154px;height:154px;pointer-events:none}#map.show{display:block}#error{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:28px;background:#eee5da;color:#3b463b;line-height:1.7}#error.show{display:flex}#help{display:none;position:fixed;inset:0;background:#18282080;align-items:center;justify-content:center;z-index:5;padding:18px}#help.show{display:flex}#help article{background:#f6f0e4;color:#28352e;border-radius:15px;padding:23px;width:min(420px,100%);line-height:1.7;box-shadow:0 8px 40px #0003}#help h2{margin:0 0 12px;font-size:21px}#help button{background:#415c46;margin-top:8px;width:100%}#help p{margin:5px 0;font-size:14px}@media(pointer:coarse),(max-width:650px){#pad{display:grid}#hint{left:auto;right:12px;bottom:max(12px,env(safe-area-inset-bottom));transform:none;font-size:11px;white-space:normal;max-width:134px;border-radius:8px}#desktopHint{display:none}#mobileHint{display:inline}#map{width:128px;height:128px}#title{font-size:13px}button{padding:8px 10px;font-size:12px}}
 #gradeBtn{white-space:nowrap;min-width:80px}#gradeBtn[aria-pressed="true"]{background:#756275bd}#screen.fallback{background:radial-gradient(ellipse at 45% 4%,rgba(255,244,226,.26),transparent 62%),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(100,68,108,.13) 100%)}@media(max-width:380px){#top{left:9px;right:9px;gap:5px}#actions{gap:3px}#actions button{padding:8px 6px}#gradeBtn{min-width:0}#title span{letter-spacing:0;font-size:9px}}#soundBtn{position:fixed;right:max(15px,env(safe-area-inset-right));bottom:56px;pointer-events:auto;white-space:nowrap}#soundBtn[aria-pressed="true"]{background:#526653cf}#soundCredit{font-size:12px;color:#586256}#audioOptions{display:flex;flex-direction:column;gap:7px;margin:10px 0}#audioOptions label{display:flex;align-items:center;gap:9px;font-size:13px}#audioOptions input[type=range]{width:145px;accent-color:#647a63;touch-action:auto}#audioOptions input[type=checkbox]{accent-color:#647a63}#help article{max-height:90vh;overflow-y:auto;touch-action:pan-y}@media(pointer:coarse),(max-width:650px){#soundBtn{bottom:max(75px,calc(env(safe-area-inset-bottom) + 70px));right:12px}} #loading{position:fixed;inset:0;background:#eee6dc;color:#50483e;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9;font-size:15px;line-height:1.8;pointer-events:none}#loading.hidden{display:none}#loading small{display:block;color:#766d61;max-width:300px;margin:6px auto;font-size:12px}#error{z-index:10}html,body{height:100%;height:100dvh}#scene{height:100%;height:100dvh;image-rendering:auto}#soundBtn{bottom:max(90px,calc(env(safe-area-inset-bottom) + 76px))} @media(max-width:450px){#pad{display:grid}#actions{gap:3px}#actions button{padding:8px 6px;font-size:11px}#title span{font-size:9px;letter-spacing:0}#top{gap:4px;left:9px;right:9px}#gradeBtn{min-width:0}#pad{grid-template:repeat(2,54px)/repeat(3,54px)}#hint{max-width:125px}} #seatBtn{position:fixed;left:50%;bottom:max(64px,calc(env(safe-area-inset-bottom) + 55px));transform:translateX(-50%);font-size:15px;padding:11px 22px;background:#3f5144dd;white-space:nowrap;z-index:2}#seatBtn[hidden]{display:none}#seatBtn[aria-pressed="true"]{background:#72604ddd}@media(pointer:coarse),(max-width:650px){#seatBtn{bottom:max(139px,calc(env(safe-area-inset-bottom) + 125px))}} #top{flex-wrap:wrap;row-gap:6px}#actions{margin-left:auto}#help article{max-height:calc(100dvh - 36px)}@media(max-width:360px){#title{width:100%}#actions{margin-left:0}#map{top:94px}}@media(max-height:430px) and (pointer:coarse){#pad{grid-template:repeat(2,43px)/repeat(3,43px);bottom:max(9px,env(safe-area-inset-bottom))}#seatBtn{bottom:max(16px,env(safe-area-inset-bottom))}#soundBtn{bottom:max(78px,calc(env(safe-area-inset-bottom) + 70px))}#hint{right:max(12px,env(safe-area-inset-right));max-width:150px}#map{width:108px;height:108px;top:55px}} #seasonFade{position:fixed;inset:0;background:#edf1f3;opacity:0;pointer-events:none;z-index:8}#seasonBtn{background:#667a87dd;white-space:nowrap}#seasonBtn:disabled{opacity:.75}@media(max-width:450px){#actions{gap:3px}#actions button{padding:8px 5px}#title{font-size:13px}}@media(max-width:400px){#title{width:100%}#actions{margin-left:0}#map{top:94px}}</style></head><body>
 <div id="loading"><div>阿佐ヶ谷住宅を読み込み中…<small>この表示が消えない場合は、プレビューではなくJavaScriptとWebGLが有効なブラウザで開いてください。</small></div></div><canvas id="scene" aria-label="阿佐ヶ谷住宅の3D散策空間" tabindex="0"></canvas><div id="screen"></div><div id="seasonFade" aria-hidden="true"></div>
-<div id="top"><div id="title">阿佐ヶ谷住宅。<span id="seasonTitle">夏 / Phase 7.3</span></div><div id="actions"><button id="seasonBtn" aria-label="季節切替：夏（押すと冬）">夏 ⇄</button><button id="gradeBtn" aria-pressed="true" title="漂う霧と従来の色調を比較">演出：霧</button><button id="mapBtn" aria-pressed="false">地図</button><button id="resetBtn">戻る</button><button id="helpBtn" aria-label="操作方法">?</button></div></div>
+<div id="top"><div id="title">阿佐ヶ谷住宅。<span id="seasonTitle">夏 / Phase 7.4</span></div><div id="actions"><button id="seasonBtn" aria-label="季節切替：夏（押すと冬）">夏 ⇄</button><button id="gradeBtn" aria-pressed="true" title="漂う霧と従来の色調を比較">演出：霧</button><button id="mapBtn" aria-pressed="false">地図</button><button id="resetBtn">戻る</button><button id="helpBtn" aria-label="操作方法">?</button></div></div>
 <canvas id="map" width="308" height="308" aria-label="位置を示す簡易地図"></canvas>
 <div id="pad" aria-label="移動操作"><button class="up" data-key="KeyW" aria-label="前進">↑</button><button class="left" data-key="KeyA" aria-label="左旋回">↶</button><button class="down" data-key="KeyS" aria-label="後退">↓</button><button class="right" data-key="KeyD" aria-label="右旋回">↷</button></div>
 <div id="hint"><span id="desktopHint">↑↓ / W S：前後　←→ / A D：旋回　ドラッグ：見回す</span><span id="mobileHint">上下：前後　左右：旋回<br>指で景色を掴んで見回す</span></div>
@@ -41,6 +41,23 @@ uniform sampler2D atlas,shadowTex;uniform float texReady,shadowReady,dream,mistT
 vec2 mirrorUV(vec2 v){return 1.-abs(mod(v,2.)-1.);}
 vec4 patch(float k,vec2 v){vec2 cell=vec2(mod(k,4.),floor(k/4.));return texture2D(atlas,(cell*256.+2.+v*252.)/vec2(1024.,2048.));}
 float wave(vec2 p){return .5+.25*sin(p.x*1.83+p.y*.91)+.25*sin(p.y*1.54-p.x*.62);}
+// Random continuous spatial field: independent amplitudes and rotated scales.
+// No repeating sine lattice in summer foliage, grass or dappled sunlight.
+float randomCell(vec2 p){
+ vec3 q=fract(vec3(p.xyx)*vec3(.1031,.11369,.13787));
+ q+=dot(q,q.yzx+19.19);
+ return fract((q.x+q.y)*q.z);
+}
+float softNoise(vec2 p){
+ vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(randomCell(i),randomCell(i+vec2(1.,0.)),f.x),
+            mix(randomCell(i+vec2(0.,1.)),randomCell(i+vec2(1.,1.)),f.x),f.y);
+}
+float organic(vec2 p){
+ vec2 q=mat2(.788,.615,-.615,.788)*p+vec2(9.2,17.3);
+ vec2 warp=vec2(softNoise(p*.48+vec2(6.2,1.7)),softNoise(q*.37))*1.25;
+ return .57*softNoise(q+warp)+.28*softNoise(p*2.19-warp+vec2(18.,3.))+.15*softNoise(q*4.31+warp);
+}
 // Spatial mist: two slow-moving, overlapping density fields, sampled along the view ray.
 float mistDensity(vec3 p){
  vec2 a=p.xz+vec2(-mistTime*.38,mistTime*.12);
@@ -70,10 +87,10 @@ void main(){if(winter>.5&&((mat>12.5&&mat<15.5)||mat>19.5))discard;vec3 color=vc
  else if(mat>18.5){vec4 leafSample=patch(18.,clamp(uv,0.,1.));if(leafSample.a<.33)discard;color=leafSample.rgb;}
  else if(mat>17.5){color=patch(17.,mirrorUV(uv)).rgb*lit;}
  else if(mat>8.5){
- vec2 p=uv;float blend=wave(p*.7);
+ vec2 p=uv;float blend=summer>.5?organic(p*.55):wave(p*.7);
  if(mat<10.5){vec3 a=patch(8.,mirrorUV(p/1.25)).rgb;vec3 b=patch(9.,mirrorUV(vec2(p.y,-p.x)/.81+vec2(.37,.73))).rgb;
-  color=mix(a,b,.20+.55*blend)*(.89+.16*wave(p*.43));}
- else{vec3 a=patch(10.,mirrorUV(p/.85)).rgb;vec3 b=patch(11.,mirrorUV(vec2(-p.y,p.x)/1.29+vec2(.17,.5))).rgb;color=mix(a,b,.17+.2*blend)*(.94+.09*wave(p*.50));}
+  color=mix(a,b,.20+.55*blend)*(.89+.16*(summer>.5?softNoise(p*.63+vec2(7.1,19.)):wave(p*.43)));}
+ else{vec3 a=patch(10.,mirrorUV(p/.85)).rgb;vec3 b=patch(11.,mirrorUV(vec2(-p.y,p.x)/1.29+vec2(.17,.5))).rgb;color=mix(a,b,.17+.2*blend)*(.94+.09*(summer>.5?softNoise(p*.69+vec2(17.1,4.)):wave(p*.50)));}
  color*=lit;
  }else{vec4 sampleColor=patch(floor(mat+.5)-1.,decal?clamp(uv,0.,1.):mirrorUV(uv));if(decal){if(sampleColor.a<.08)discard;alpha=sampleColor.a;}color=sampleColor.rgb*lit;}}else if(decal)discard;}// Baked shadows are projected from the existing 3D scene; sky light remains diffuse and violet.
 // Weathered bench: local UVs, fine grain and uneven oxidation.
@@ -141,16 +158,17 @@ void main(){if(winter>.5&&((mat>12.5&&mat<15.5)||mat>19.5))discard;vec3 color=vc
  }
 }
 if(summer>.5){
- float patchy=wave(world.xz*.72+vec2(world.y*.22));
- float fine=wave(world.xz*3.7+world.y*1.12);
+ float patchy=organic(world.xz*.68+vec2(world.y*.28,-world.y*.19));
+ float fine=softNoise(world.xz*3.3+vec2(world.y*1.12,-world.y*.62));
  if((mat>12.5&&mat<17.5)||mat>19.5){
   // Sunlit lime tips against deep humid forest-green inner foliage.
-  float sun=smoothstep(.25,.84,patchy*.58+fine*.42);
+  float sun=smoothstep(.29,.83,patchy*.58+fine*.42);
   float l=dot(color,vec3(.299,.587,.114));
-  color=mix(color*vec3(.68,.87,.66),color*vec3(1.03,1.18,.80),sun);
-  color=mix(color,vec3(l*.59,l*.99,l*.44),.23);
+  color=mix(color*vec3(.46,.64,.48),color*vec3(.84,.99,.69),sun);
+  color=mix(color,vec3(l*.43,l*.74,l*.34),.26);
  }else if(mat>8.5&&mat<10.5){
-  color*=mix(vec3(.66,.87,.60),vec3(.94,1.04,.74),patchy);
+  // Grass is lighter than the foliage, with a subdued, irregular olive-green base.
+  color*=mix(vec3(.62,.78,.48),vec3(.86,.96,.69),patchy);
  }else if(mat>10.5&&mat<12.5){
   float moss=smoothstep(.48,.90,patchy*.66+fine*.34);
   color=mix(color,color*vec3(.64,.82,.54),moss*.42);
@@ -172,14 +190,17 @@ if(shadowReady>.5&&world.y<.23){vec2 q=(world.xz+4.)/40.;shade=texture2D(shadowT
 
  if(winter>.5)color*=mix(vec3(.80,.85,.94),vec3(1.015,1.020,1.025),shade);
  else if(summer>.5){
-  float dapple=wave(world.xz*3.7+vec2(mistTime*.065,-mistTime*.035));
+  // Natural asymmetric clusters of light gaps, drifting slowly with the leaves.
+  vec2 pos=world.xz+vec2(.043*sin(mistTime*.49+world.z*.28),.036*cos(mistTime*.38+world.x*.26));
+  float dapple=organic(pos*2.35+vec2(13.2,5.8));
   float canopy=clamp((1.-shade)*1.60,0.,1.);
-  color*=mix(vec3(1.10,1.07,.91),mix(vec3(.44,.58,.51),vec3(.86,.90,.70),smoothstep(.42,.72,dapple)),canopy);
+  float gaps=smoothstep(.48,.76,dapple);
+  color*=mix(vec3(1.10,1.07,.91),mix(vec3(.43,.55,.46),vec3(.92,.95,.78),gaps),canopy);
  }else color*=mix(mix(vec3(.65,.60,.75),vec3(.49,.43,.67),dream),mix(vec3(1.025,1.015,.99),vec3(1.08,1.045,1.015),dream),shade);}
 else if(mat<12.5||mat>17.5){float face=max(0.,1.-lit);color*=mix(vec3(1.),mix(vec3(.92,.83,1.02),vec3(.70,.61,.91),dream),clamp(face*2.6,0.,1.));}
 float lum=dot(color,vec3(.299,.587,.114));color=mix(vec3(lum),color,mix(.90,.82,dream));
 color=pow(max(color,vec3(0.)),vec3(mix(.94,.94,dream))) * mix(vec3(1.035,1.012,.995),vec3(1.045,1.016,1.005),dream);
-color+=mix(vec3(.052,.035,.061),vec3(.068,.040,.090),dream)*(1.-smoothstep(.16,.65,lum));
+color+=mix(vec3(.052,.035,.061),vec3(.068,.040,.090),dream)*(1.-smoothstep(.16,.65,lum))*(1.-summer*.53);
 color=mix(color,vec3(1.0,.975,.94),mix(.055,.085,dream)*smoothstep(.45,.90,lum));
 float fog=.38*smoothstep(12.,46.,dist)+.055*smoothstep(4.,18.,dist);if(dream>.5)fog=movingMist(world,dist);if(world.x>36.&&world.z< -4.)fog=min(fog,.41);
 if(winter>.5){
@@ -642,7 +663,7 @@ c=mix(c,mix(mix(vec3(1.,.966,.94),vec3(.91,.95,1.),winter),vec3(.96,1.,.80),summ
 float edge=smoothstep(.42,.72,length((st-.5)*vec2(1.,.90)));c=mix(c,c*vec3(.93,.91,.96),edge*.42);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
 let gradeStrength=1,mistClock=0,winter=0,summer=1,seasonIndex=1,seasonTransition=null;const seasons=["春","夏","冬"],seasonNames=["spring","summer","winter"];
 const seasonFade=document.getElementById('seasonFade'),seasonBtn=document.getElementById('seasonBtn'),seasonTitle=document.getElementById('seasonTitle');
-function seasonLabel(){const label=seasons[seasonIndex];seasonTitle.textContent=label+" / Phase 7.3";seasonBtn.textContent=label+" ⇄";seasonBtn.setAttribute("aria-label","季節切替："+label+"（押すと"+seasons[(seasonIndex+1)%seasons.length]+"）");}
+function seasonLabel(){const label=seasons[seasonIndex];seasonTitle.textContent=label+" / Phase 7.4";seasonBtn.textContent=label+" ⇄";seasonBtn.setAttribute("aria-label","季節切替："+label+"（押すと"+seasons[(seasonIndex+1)%seasons.length]+"）");}
 function changeSeason(){if(seasonTransition)return;seasonTransition={start:performance.now(),next:(seasonIndex+1)%seasons.length,changed:false};seasonBtn.disabled=true;}
 function updateSeason(now){if(!seasonTransition)return;const t=Math.max(0,Math.min(1,(now-seasonTransition.start)/3000));if(t>=.5&&!seasonTransition.changed){seasonIndex=seasonTransition.next;winter=+(seasonIndex===2);summer=+(seasonIndex===1);seasonTransition.changed=true;seasonLabel();ambientState();}
  const q=Math.sin(Math.PI*t);seasonFade.style.opacity=String(Math.pow(q,.85));if(t>=1){seasonFade.style.opacity='0';seasonTransition=null;seasonBtn.disabled=false;}}
