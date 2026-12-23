@@ -4,7 +4,7 @@
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#e5ded1;color:#fff;font-family:system-ui,-apple-system,sans-serif;touch-action:none}#scene{display:block;width:100%;height:100%;touch-action:none;outline:none}#screen{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 48%,rgba(96,68,91,.07) 100%);}#top{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;text-shadow:0 1px 8px #302b25a0}#title{font-size:15px;font-weight:600;letter-spacing:.08em}#title span{display:block;font-size:10px;font-weight:400;opacity:.8;letter-spacing:.12em}#actions{display:flex;gap:6px;pointer-events:auto;}button{font:inherit;color:#fff;background:#283a32a8;border:1px solid #ffffff42;border-radius:8px;padding:9px 12px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}button:active{background:#e5e8d6b5;color:#1f382a}#hint{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:7px 14px;background:#293a308a;border-radius:30px;color:#fff;font-size:12px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 4px #222}#mobileHint{display:none}#pad{display:none;position:fixed;left:max(13px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));grid-template:repeat(2,49px)/repeat(3,49px);gap:5px;touch-action:none}#pad button{font-size:20px;padding:0;touch-action:none;user-select:none; -webkit-user-select:none}#pad .up{grid-column:2}#pad .left{grid-column:1;grid-row:2}#pad .down{grid-column:2;grid-row:2}#pad .right{grid-column:3;grid-row:2}#map{position:fixed;right:max(14px,env(safe-area-inset-right));top:66px;background:#29382de0;border:1px solid #ffffff55;border-radius:10px;display:none;width:154px;height:154px;pointer-events:none}#map.show{display:block}#error{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:28px;background:#eee5da;color:#3b463b;line-height:1.7}#error.show{display:flex}#help{display:none;position:fixed;inset:0;background:#18282080;align-items:center;justify-content:center;z-index:5;padding:18px}#help.show{display:flex}#help article{background:#f6f0e4;color:#28352e;border-radius:15px;padding:23px;width:min(420px,100%);line-height:1.7;box-shadow:0 8px 40px #0003}#help h2{margin:0 0 12px;font-size:21px}#help button{background:#415c46;margin-top:8px;width:100%}#help p{margin:5px 0;font-size:14px}@media(pointer:coarse),(max-width:650px){#pad{display:grid}#hint{left:auto;right:12px;bottom:max(12px,env(safe-area-inset-bottom));transform:none;font-size:11px;white-space:normal;max-width:134px;border-radius:8px}#desktopHint{display:none}#mobileHint{display:inline}#map{width:128px;height:128px}#title{font-size:13px}button{padding:8px 10px;font-size:12px}}
 #gradeBtn{white-space:nowrap;min-width:80px}#gradeBtn[aria-pressed="true"]{background:#756275bd}#screen.fallback{background:radial-gradient(ellipse at 45% 4%,rgba(255,244,226,.26),transparent 62%),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(100,68,108,.13) 100%)}@media(max-width:380px){#top{left:9px;right:9px;gap:5px}#actions{gap:3px}#actions button{padding:8px 6px}#gradeBtn{min-width:0}#title span{letter-spacing:0;font-size:9px}}#soundBtn{position:fixed;right:max(15px,env(safe-area-inset-right));bottom:56px;pointer-events:auto;white-space:nowrap}#soundBtn[aria-pressed="true"]{background:#526653cf}#soundCredit{font-size:12px;color:#586256}#audioOptions{display:flex;flex-direction:column;gap:7px;margin:10px 0}#audioOptions label{display:flex;align-items:center;gap:9px;font-size:13px}#audioOptions input[type=range]{width:145px;accent-color:#647a63;touch-action:auto}#audioOptions input[type=checkbox]{accent-color:#647a63}#help article{max-height:90vh;overflow-y:auto;touch-action:pan-y}@media(pointer:coarse),(max-width:650px){#soundBtn{bottom:max(75px,calc(env(safe-area-inset-bottom) + 70px));right:12px}} #loading{position:fixed;inset:0;background:#eee6dc;color:#50483e;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9;font-size:15px;line-height:1.8;pointer-events:none}#loading.hidden{display:none}#loading small{display:block;color:#766d61;max-width:300px;margin:6px auto;font-size:12px}#error{z-index:10}html,body{height:100%;height:100dvh}#scene{height:100%;height:100dvh;image-rendering:auto}#soundBtn{bottom:max(90px,calc(env(safe-area-inset-bottom) + 76px))} @media(max-width:450px){#pad{display:grid}#actions{gap:3px}#actions button{padding:8px 6px;font-size:11px}#title span{font-size:9px;letter-spacing:0}#top{gap:4px;left:9px;right:9px}#gradeBtn{min-width:0}#pad{grid-template:repeat(2,54px)/repeat(3,54px)}#hint{max-width:125px}} #seatBtn{position:fixed;left:50%;bottom:max(64px,calc(env(safe-area-inset-bottom) + 55px));transform:translateX(-50%);font-size:15px;padding:11px 22px;background:#3f5144dd;white-space:nowrap;z-index:2}#seatBtn[hidden]{display:none}#seatBtn[aria-pressed="true"]{background:#72604ddd}@media(pointer:coarse),(max-width:650px){#seatBtn{bottom:max(139px,calc(env(safe-area-inset-bottom) + 125px))}} #top{flex-wrap:wrap;row-gap:6px}#actions{margin-left:auto}#help article{max-height:calc(100dvh - 36px)}@media(max-width:360px){#title{width:100%}#actions{margin-left:0}#map{top:94px}}@media(max-height:430px) and (pointer:coarse){#pad{grid-template:repeat(2,43px)/repeat(3,43px);bottom:max(9px,env(safe-area-inset-bottom))}#seatBtn{bottom:max(16px,env(safe-area-inset-bottom))}#soundBtn{bottom:max(78px,calc(env(safe-area-inset-bottom) + 70px))}#hint{right:max(12px,env(safe-area-inset-right));max-width:150px}#map{width:108px;height:108px;top:55px}} #seasonFade{position:fixed;inset:0;background:#edf1f3;opacity:0;pointer-events:none;z-index:8}#seasonBtn{background:#667a87dd;white-space:nowrap}#seasonBtn:disabled{opacity:.75}@media(max-width:450px){#actions{gap:3px}#actions button{padding:8px 5px}#title{font-size:13px}}@media(max-width:400px){#title{width:100%}#actions{margin-left:0}#map{top:94px}}</style></head><body>
 <div id="loading"><div>阿佐ヶ谷住宅を読み込み中…<small>この表示が消えない場合は、プレビューではなくJavaScriptとWebGLが有効なブラウザで開いてください。</small></div></div><canvas id="scene" aria-label="阿佐ヶ谷住宅の3D散策空間" tabindex="0"></canvas><div id="screen"></div><div id="seasonFade" aria-hidden="true"></div>
-<div id="top"><div id="title">阿佐ヶ谷住宅。<span id="seasonTitle">夏 / Phase 7.5</span></div><div id="actions"><button id="seasonBtn" aria-label="季節切替：夏（押すと冬）">夏 ⇄</button><button id="gradeBtn" aria-pressed="true" title="漂う霧と従来の色調を比較">演出：霧</button><button id="mapBtn" aria-pressed="false">地図</button><button id="resetBtn">戻る</button><button id="helpBtn" aria-label="操作方法">?</button></div></div>
+<div id="top"><div id="title">阿佐ヶ谷住宅。<span id="seasonTitle">夏 / Phase 7.6</span></div><div id="actions"><button id="seasonBtn" aria-label="季節切替：夏（押すと冬）">夏 ⇄</button><button id="gradeBtn" aria-pressed="true" title="漂う霧と従来の色調を比較">演出：霧</button><button id="mapBtn" aria-pressed="false">地図</button><button id="resetBtn">戻る</button><button id="helpBtn" aria-label="操作方法">?</button></div></div>
 <canvas id="map" width="308" height="308" aria-label="位置を示す簡易地図"></canvas>
 <div id="pad" aria-label="移動操作"><button class="up" data-key="KeyW" aria-label="前進">↑</button><button class="left" data-key="KeyA" aria-label="左旋回">↶</button><button class="down" data-key="KeyS" aria-label="後退">↓</button><button class="right" data-key="KeyD" aria-label="右旋回">↷</button></div>
 <div id="hint"><span id="desktopHint">↑↓ / W S：前後　←→ / A D：旋回　ドラッグ：見回す</span><span id="mobileHint">上下：前後　左右：旋回<br>指で景色を掴んで見回す</span></div>
@@ -638,8 +638,8 @@ for(let i=0;i<1450;i++){
 // the 1.3-m walking path open; don't add new collision obstacles.
 const summerWeedPatches=[];
 const weedPalette=['#41672e','#4c7132','#58773a','#638144','#71883e','#59763d'];
-function weedOK(x,z,r=.15){
- if(x<.15||x>32.5||z<.05||z>32.5||inCommon(x,z,r)||pathDistance(x,z)<.77+r||touchesBuilding(x,z,r))return false;
+function weedOK(x,z,r=.15,common=false){
+ if(x<.15||x>32.5||z<.05||z>32.5||(!common&&inCommon(x,z,r))||(common&&!inCommon(x,z,0))||pathDistance(x,z)<.77+r||touchesBuilding(x,z,r))return false;
  const [gx,gz]=gardenLocal(x,z);
  if(gz>7.1&&gz<8.85&&garden.frontGates.some(([a,b])=>gx>a-r-.2&&gx<b+r+.2))return false;
  if(Math.hypot(x-19.2,z-22.1)<1.15+r)return false;
@@ -664,13 +664,13 @@ function tallWeed(x,z,h){
   tri(b,lft,t,col,[0,1,0]);tri(b,t,rgt,col,[0,1,0]);
  }
 }
-function weedPatch(x,z,rad){
- if(!weedOK(x,z,rad*.65))return;
+function weedPatch(x,z,rad,common=false,heightScale=1){
+ if(!weedOK(x,z,rad*.65,common))return;
  let count=0,tallest=0;
  for(let i=0;i<13;i++){
   const a=srnd()*6.283,d=rad*Math.sqrt(srnd()),xx=x+Math.cos(a)*d,zz=z+Math.sin(a)*d;
-  if(!weedOK(xx,zz,.18))continue;
-  const h=.38+srnd()*.65;tallest=Math.max(tallest,h);
+  if(!weedOK(xx,zz,.18,common))continue;
+  const h=(.38+srnd()*.65)*heightScale;tallest=Math.max(tallest,h);
   for(let j=0;j<6;j++){const a=srnd()*6.283,w=.018+srnd()*.023;const c=weedPalette[Math.floor(srnd()*weedPalette.length)];
    bentBlade(xx+(srnd()-.5)*.12,zz+(srnd()-.5)*.12,h*(.55+srnd()*.45),a,w,c);
   }
@@ -693,6 +693,21 @@ for(let i=0;i<120;i++){
  const a=srnd()*6.283,d=p.r*(.67+.72*srnd());
  weedPatch(p.x+Math.cos(a)*d,p.z+Math.sin(a)*d,.32+srnd()*.46);
 }
+// Summer common: mowing around the abandoned play equipment has stopped.
+// The open lawn remains readable, with grass concentrated at footings and edges.
+const commonWeedBegin=summerWeedPatches.length;
+summerSeed=526491;
+for(const [x,z,r,scale] of [
+ [22.45,14.68,.44,.83],[25.55,14.62,.54,.86],
+ [22.38,16.33,.40,.79],[25.58,16.40,.59,.82],
+ [23.05,13.94,.48,.65],[24.63,13.89,.41,.62],
+ [26.15,15.32,.38,.70],[21.67,16.82,.37,.65],
+ [20.77,18.04,.31,.69],[22.43,18.15,.38,.72],
+ [20.62,20.08,.38,.75],[22.63,20.43,.45,.70],
+ [19.18,11.21,.43,.70],[25.84,11.40,.52,.78],
+ [26.72,17.94,.38,.72],[26.33,21.12,.59,.73],
+ [23.87,21.31,.41,.65]
+])weedPatch(x,z,r,true,scale);
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);const stride=9*4;for(const [i,name] of ['p','n','c'].entries()){let a=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,stride,i*12)}
 const texBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,texBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(texData),gl.STATIC_DRAW);const ta=gl.getAttribLocation(prog,'t');gl.enableVertexAttribArray(ta);gl.vertexAttribPointer(ta,3,gl.FLOAT,false,12,0);
 const atlasTex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlasTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);let texReady=0;
@@ -722,7 +737,7 @@ c=mix(c,mix(mix(vec3(1.,.966,.94),vec3(.91,.95,1.),winter),vec3(.96,1.,.80),summ
 float edge=smoothstep(.42,.72,length((st-.5)*vec2(1.,.90)));c=mix(c,c*vec3(.93,.91,.96),edge*.42);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
 let gradeStrength=1,mistClock=0,winter=0,summer=1,seasonIndex=1,seasonTransition=null;const seasons=["春","夏","冬"],seasonNames=["spring","summer","winter"];
 const seasonFade=document.getElementById('seasonFade'),seasonBtn=document.getElementById('seasonBtn'),seasonTitle=document.getElementById('seasonTitle');
-function seasonLabel(){const label=seasons[seasonIndex];seasonTitle.textContent=label+" / Phase 7.5";seasonBtn.textContent=label+" ⇄";seasonBtn.setAttribute("aria-label","季節切替："+label+"（押すと"+seasons[(seasonIndex+1)%seasons.length]+"）");}
+function seasonLabel(){const label=seasons[seasonIndex];seasonTitle.textContent=label+" / Phase 7.6";seasonBtn.textContent=label+" ⇄";seasonBtn.setAttribute("aria-label","季節切替："+label+"（押すと"+seasons[(seasonIndex+1)%seasons.length]+"）");}
 function changeSeason(){if(seasonTransition)return;seasonTransition={start:performance.now(),next:(seasonIndex+1)%seasons.length,changed:false};seasonBtn.disabled=true;}
 function updateSeason(now){if(!seasonTransition)return;const t=Math.max(0,Math.min(1,(now-seasonTransition.start)/3000));if(t>=.5&&!seasonTransition.changed){seasonIndex=seasonTransition.next;winter=+(seasonIndex===2);summer=+(seasonIndex===1);seasonTransition.changed=true;seasonLabel();ambientState();}
  const q=Math.sin(Math.PI*t);seasonFade.style.opacity=String(Math.pow(q,.85));if(t>=1){seasonFade.style.opacity='0';seasonTransition=null;seasonBtn.disabled=false;}}
@@ -887,6 +902,6 @@ ambientEnabled.onchange=ambientState;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundOn){soundOn=false;music?.pause();ambientState();audioLabel()}});
 audioLabel();
 
-window.__walkTest={summerWeedPatches:summerWeedPatches.map(p=>({...p})),season:()=>seasonNames[seasonIndex],summerTriangles:(springVertexCount+data.length/9-winterVertexCount)/3,winterTriangles:winterVertexCount/3,changeSeason,transition:()=>seasonTransition!==null,snowflakes:()=>snowSeeds.length/8,springTriangles:springVertexCount/3,petals:()=>petalProgram?petalSeeds.length/8:0,sound:()=>soundOn,grade:()=>gradeStrength,mistTime:()=>mistClock,shadowReady:()=>shadowReady,postReady:()=>postOK,textureReady:()=>texReady,eyeHeight:()=>eyeY(),planting,state:()=>({...camera}),blocked,walk,reset,adjust,triangles:data.length/27,obstacles:obstacles.map(o=>({...o})),layout:LAYOUT,gardenWorld,gardenLocal,profile:()=>({mobile:mobileProfile,...quality,musicSource}),seatNearby,toggleSeat,seated:()=>seated,ready:true};
+window.__walkTest={commonWeedCount:summerWeedPatches.length-commonWeedBegin,summerWeedPatches:summerWeedPatches.map(p=>({...p})),season:()=>seasonNames[seasonIndex],summerTriangles:(springVertexCount+data.length/9-winterVertexCount)/3,winterTriangles:winterVertexCount/3,changeSeason,transition:()=>seasonTransition!==null,snowflakes:()=>snowSeeds.length/8,springTriangles:springVertexCount/3,petals:()=>petalProgram?petalSeeds.length/8:0,sound:()=>soundOn,grade:()=>gradeStrength,mistTime:()=>mistClock,shadowReady:()=>shadowReady,postReady:()=>postOK,textureReady:()=>texReady,eyeHeight:()=>eyeY(),planting,state:()=>({...camera}),blocked,walk,reset,adjust,triangles:data.length/27,obstacles:obstacles.map(o=>({...o})),layout:LAYOUT,gardenWorld,gardenLocal,profile:()=>({mobile:mobileProfile,...quality,musicSource}),seatNearby,toggleSeat,seated:()=>seated,ready:true};
 requestAnimationFrame(render);
 </script></body></html>
